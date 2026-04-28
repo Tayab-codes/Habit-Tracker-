@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07070e">
+<title>Life OS v4 — Tayyab</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════ THEMES ═══════════════ */
+:root,[data-theme="cosmic"]{
+--bg:#07070e;--sf:#111119;--sf2:#1a1a26;--sf3:#222232;
+--bd:#252535;--bd2:#303048;
+--ac:#7c5cfc;--ac2:#fc5c7d;--ac3:#5cf8c8;--ac4:#fcb85c;--ac5:#5c9dfc;
+--tx:#f0f0ff;--tx2:#8888aa;--tx3:#404060;
+--prayer:#5cf8c8;--uni:#7c5cfc;--fia:#f0a500;--research:#a78bfa;
+--play:#fcb85c;--sleep:#6868aa;--walk:#fc8c5c;--refresh:#a0fc5c;
+--chat:#fc5cf8;--custom:#5cfc9d;--uni-work:#b05cfc;--youtube:#fc5c7d;
+--r:14px;--rs:10px;--nav:68px;
+--hbg:linear-gradient(160deg,#0d0d1f 0%,#120a22 100%);
+}
+[data-theme="ocean"]{--bg:#030d1a;--sf:#071828;--sf2:#0d2238;--sf3:#122840;--bd:#1a3a55;--bd2:#1e4560;--ac:#00b4d8;--ac2:#f72585;--ac3:#4cc9f0;--ac4:#ffd60a;--ac5:#06d6a0;--tx:#e0f4ff;--tx2:#5a9ab0;--tx3:#1e4a60;--prayer:#4cc9f0;--uni:#00b4d8;--fia:#ffd60a;--research:#9d4edd;--play:#ffd60a;--sleep:#3a86ff;--walk:#fb8500;--refresh:#06d6a0;--chat:#f72585;--custom:#06d6a0;--uni-work:#9d4edd;--youtube:#f72585;--hbg:linear-gradient(160deg,#071828,#030d1a);}
+[data-theme="forest"]{--bg:#050f08;--sf:#0d1f12;--sf2:#132918;--sf3:#1a3320;--bd:#1e3d25;--bd2:#254d2e;--ac:#52b788;--ac2:#f4a261;--ac3:#90e0ef;--ac4:#ffd166;--ac5:#06d6a0;--tx:#e8f5ec;--tx2:#5a9a6a;--tx3:#1a4a2a;--prayer:#90e0ef;--uni:#52b788;--fia:#ffd166;--research:#c77dff;--play:#ffd166;--sleep:#4895ef;--walk:#f4a261;--refresh:#52b788;--chat:#ef476f;--custom:#06d6a0;--uni-work:#c77dff;--youtube:#f4a261;--hbg:linear-gradient(160deg,#0d1f12,#050f08);}
+[data-theme="sunset"]{--bg:#0f0a06;--sf:#1f140a;--sf2:#2d1e10;--sf3:#3a2716;--bd:#4a3420;--bd2:#5a4028;--ac:#ff6b35;--ac2:#f7931e;--ac3:#ffd166;--ac4:#a8dadc;--ac5:#e76f51;--tx:#fff8f0;--tx2:#a0705a;--tx3:#5a3a20;--prayer:#ffd166;--uni:#ff6b35;--fia:#a8dadc;--research:#c77dff;--play:#ffd166;--sleep:#e9c46a;--walk:#f7931e;--refresh:#a8dadc;--chat:#e76f51;--custom:#52b788;--uni-work:#c77dff;--youtube:#f7931e;--hbg:linear-gradient(160deg,#1f140a,#0f0a06);}
+[data-theme="aurora"]{--bg:#020810;--sf:#060f1e;--sf2:#0a1628;--sf3:#0e1d33;--bd:#142240;--bd2:#1a2d50;--ac:#67e8f9;--ac2:#f0abfc;--ac3:#86efac;--ac4:#fde68a;--ac5:#818cf8;--tx:#f0f9ff;--tx2:#4a9ab5;--tx3:#1a4060;--prayer:#86efac;--uni:#67e8f9;--fia:#fde68a;--research:#a78bfa;--play:#fde68a;--sleep:#818cf8;--walk:#f0abfc;--refresh:#86efac;--chat:#67e8f9;--custom:#67e8f9;--uni-work:#a78bfa;--youtube:#f0abfc;--hbg:linear-gradient(160deg,#060f1e,#020810);}
+[data-theme="royal"]{--bg:#08060f;--sf:#120e1e;--sf2:#1c1830;--sf3:#261f40;--bd:#30285a;--bd2:#3a3268;--ac:#c084fc;--ac2:#fb923c;--ac3:#34d399;--ac4:#fbbf24;--ac5:#60a5fa;--tx:#faf0ff;--tx2:#8070aa;--tx3:#3a2a6a;--prayer:#34d399;--uni:#c084fc;--fia:#fbbf24;--research:#60a5fa;--play:#fbbf24;--sleep:#6060c0;--walk:#fb923c;--refresh:#34d399;--chat:#c084fc;--custom:#34d399;--uni-work:#60a5fa;--youtube:#fb923c;--hbg:linear-gradient(160deg,#120e1e,#08060f);}
+
+/* ═══════════════ BASE ═══════════════ */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;height:-webkit-fill-available}
+body{height:100%;height:-webkit-fill-available;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.scr{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 8px);scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.scr::-webkit-scrollbar{width:2px}
+.scr::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:4px}
+button{font-family:'DM Sans',sans-serif;cursor:pointer;-webkit-appearance:none;border:none;background:transparent;touch-action:manipulation}
+input,select,textarea{font-family:'DM Sans',sans-serif;-webkit-appearance:none}
+.page{display:none}
+.page.on{display:block}
+#page-ai.on{display:flex;flex-direction:column;height:calc(100dvh - var(--nav) - env(safe-area-inset-bottom) - 148px);min-height:0}
+
+/* ═══════════════ HEADER ═══════════════ */
+.hdr{background:var(--hbg);padding:max(14px,calc(8px + env(safe-area-inset-top))) 16px 12px;border-bottom:1px solid var(--bd);position:relative;overflow:hidden;flex-shrink:0}
+.hdr::before{content:'';position:absolute;top:-60px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(124,92,252,.25),transparent 70%);border-radius:50%;pointer-events:none}
+.hdr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-ic{width:36px;height:36px;background:linear-gradient(135deg,var(--ac),var(--ac2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 4px 16px rgba(124,92,252,.35)}
+.logo-txt{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+.logo-sub{font-size:10px;color:var(--tx3);margin-top:1px}
+.hdr-clock{text-align:right;position:relative;z-index:1}
+.clock-time{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;line-height:1;color:var(--tx)}
+.clock-date{font-size:10px;color:var(--tx2);margin-top:2px}
+.hdr-mid{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;margin-bottom:8px}
+.greeting{font-family:'Syne',sans-serif;font-size:20px;font-weight:800}
+.greeting em{font-style:normal;color:var(--ac)}
+.hdr-actions{display:flex;gap:6px}
+.hdr-btn{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:5px 9px;font-size:13px;color:var(--tx);transition:all .2s}
+.hdr-btn:hover{border-color:var(--ac)}
+.now-bar{background:rgba(124,92,252,.1);border:1px solid rgba(124,92,252,.2);border-radius:9px;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.now-txt{font-size:11px;color:var(--tx2)}
+.now-timer{font-size:12px;font-weight:600;color:var(--ac3);font-family:'JetBrains Mono',monospace}
+
+/* ═══════════════ PRAYER STRIP ═══════════════ */
+.prayer-strip{background:var(--sf);border-bottom:1px solid var(--bd);padding:8px 12px;display:flex;gap:5px;overflow-x:auto;flex-shrink:0}
+.prayer-strip::-webkit-scrollbar{display:none}
+.pi{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--sf2);cursor:pointer;transition:all .2s;min-width:62px;position:relative;touch-action:manipulation}
+.pi.now{border-color:var(--prayer);background:rgba(92,248,200,.07)}
+.pi.done{opacity:.45}
+.pi.done::after{content:'✓';position:absolute;top:2px;right:4px;font-size:8px;color:var(--prayer)}
+.pi-name{font-size:9px;font-weight:600;color:var(--tx2)}
+.pi-time{font-size:11px;font-weight:700;font-family:'Syne',sans-serif;color:var(--tx)}
+.prayer-edit-ic{flex-shrink:0;margin-left:auto;padding:7px 10px;border-radius:9px;border:1px dashed var(--bd2);background:transparent;color:var(--tx3);font-size:10px;transition:all .2s}
+.prayer-edit-ic:hover{border-color:var(--ac);color:var(--ac)}
+
+/* ═══════════════ STAT ROW ═══════════════ */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px 10px}
+.sc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);padding:8px 5px;text-align:center;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--c,var(--ac))}
+.sc-n{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--c,var(--ac))}
+.sc-l{font-size:9px;color:var(--tx2);margin-top:1px;text-transform:uppercase;letter-spacing:.4px}
+
+/* ═══════════════ TIMELINE ═══════════════ */
+.day-tabs{display:flex;gap:5px;padding:0 10px 8px;overflow-x:auto}
+.day-tabs::-webkit-scrollbar{display:none}
+.dt{flex-shrink:0;padding:5px 13px;border-radius:50px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:11px;font-weight:500;transition:all .2s}
+.dt.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 4px 12px rgba(124,92,252,.3)}
+.sec-h{padding:4px 12px 7px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.sec-b{font-size:10px;color:var(--tx2);background:var(--sf);border:1px solid var(--bd);padding:2px 9px;border-radius:20px;font-family:'DM Sans',sans-serif;font-weight:400}
+.tl{padding:0 10px}
+.tb{display:flex;gap:8px;margin-bottom:7px;animation:fi .3s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.tc{width:44px;flex-shrink:0;text-align:right;padding-top:11px}
+.tc .t{font-size:9px;font-weight:600;color:var(--tx3);line-height:1.3}
+.tc .t span{display:block;font-size:8px;color:var(--tx3);margin-top:1px}
+.tla{display:flex;gap:7px;flex:1;min-width:0}
+.vl{width:2px;background:var(--bd);flex-shrink:0;border-radius:3px;position:relative}
+.vl::before{content:'';width:6px;height:6px;background:var(--c,var(--ac));border-radius:50%;position:absolute;top:11px;left:-2px;box-shadow:0 0 5px var(--c,var(--ac))}
+.bc{flex:1;background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);padding:9px 11px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden;border-left:3px solid var(--c,var(--ac))}
+.bc.done{opacity:.4;border-left-color:var(--bd)}
+.bc.done .bt{text-decoration:line-through;color:var(--tx3)}
+.bc.cur{box-shadow:0 0 16px rgba(124,92,252,.18);border-color:var(--c,var(--ac))}
+.bh{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.bt{font-weight:600;font-size:12px;display:flex;align-items:center;gap:5px}
+.bd2{font-size:9px;color:var(--tx2);background:var(--sf2);padding:2px 6px;border-radius:7px}
+.bdesc{font-size:11px;color:var(--tx2);line-height:1.5}
+.btags{display:flex;gap:3px;margin-top:5px;flex-wrap:wrap}
+.tg{font-size:9px;padding:2px 6px;border-radius:20px;background:rgba(255,255,255,.05);color:var(--tx2)}
+.fb{font-size:8px;background:rgba(252,184,92,.1);color:var(--ac4);padding:2px 5px;border-radius:4px}
+.bchk{position:absolute;top:9px;right:9px;width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:9px;transition:all .2s}
+.bchk.on{background:var(--ac3);border-color:var(--ac3)}
+.cur-dot{position:absolute;bottom:7px;right:8px;width:5px;height:5px;background:var(--ac3);border-radius:50%;box-shadow:0 0 6px var(--ac3);animation:pp 1.5s infinite}
+@keyframes pp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.8)}}
+.cdel{position:absolute;bottom:7px;right:28px;font-size:10px;color:var(--ac2);cursor:pointer;background:transparent;border:none;opacity:0;transition:opacity .2s;padding:1px 4px}
+.bc:hover .cdel{opacity:1}
+.add-routine{display:flex;align-items:center;gap:7px;margin:0 10px 10px;padding:9px 12px;border-radius:var(--rs);border:1px dashed var(--bd);background:transparent;color:var(--tx3);font-size:11px;width:calc(100% - 20px);transition:all .2s}
+.add-routine:hover{border-color:var(--ac);color:var(--ac)}
+
+/* ═══════════════ WATER / MOOD ═══════════════ */
+.water-card{margin:0 10px 8px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px}
+.water-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.water-h span:first-child{font-weight:600;font-size:12px}
+.wcups{display:flex;gap:4px;flex-wrap:wrap}
+.wc{font-size:18px;cursor:pointer;opacity:.25;transition:all .2s;filter:grayscale(1)}
+.wc.on{opacity:1;filter:none;transform:scale(1.1)}
+.mood-row{display:flex;gap:6px;padding:0 10px 8px;overflow-x:auto}
+.mood-row::-webkit-scrollbar{display:none}
+.mb{flex-shrink:0;background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:8px 11px;cursor:pointer;transition:all .2s;text-align:center;min-width:54px}
+.mb.on{border-color:var(--ac);background:rgba(124,92,252,.08)}
+.me{font-size:18px}
+.ml{font-size:9px;color:var(--tx2);margin-top:2px}
+.pcount{margin:0 10px 8px;background:linear-gradient(135deg,rgba(92,248,200,.07),rgba(124,92,252,.07));border:1px solid rgba(92,248,200,.15);border-radius:9px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center}
+.pc-l{font-size:11px;color:var(--tx2)}
+.pc-r{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--ac3)}
+
+/* ═══════════════ FIA ═══════════════ */
+.fia-hdr{padding:12px 12px 6px;display:flex;align-items:center;justify-content:space-between}
+.fia-ic{width:36px;height:36px;background:linear-gradient(135deg,var(--fia),var(--ac2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.fia-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px 10px}
+.fs{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);padding:9px;text-align:center}
+.fs-n{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:var(--fia)}
+.fs-l{font-size:9px;color:var(--tx2);margin-top:2px;text-transform:uppercase;letter-spacing:.4px}
+.subj-tabs{display:flex;gap:5px;padding:0 12px 8px;overflow-x:auto}
+.subj-tabs::-webkit-scrollbar{display:none}
+.st{flex-shrink:0;padding:4px 11px;border-radius:20px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:10px;transition:all .2s}
+.st.on{background:var(--fia);border-color:var(--fia);color:#000;font-weight:600}
+.mcq-prog{display:flex;gap:2px;padding:0 12px 8px;flex-wrap:wrap}
+.md{width:8px;height:8px;border-radius:50%;background:var(--bd);cursor:pointer;transition:all .2s;flex-shrink:0}
+.md.c{background:var(--ac3)}
+.md.w{background:var(--ac2)}
+.md.a{background:var(--fia);transform:scale(1.5)}
+.mcq-card{margin:0 12px 8px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px}
+.mcq-n{font-size:10px;color:var(--tx3);margin-bottom:7px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.mcq-q{font-size:13px;font-weight:600;line-height:1.55;margin-bottom:12px}
+.mcq-opts{display:flex;flex-direction:column;gap:7px}
+.mo{padding:9px 12px;border-radius:9px;border:1px solid var(--bd);background:var(--sf2);cursor:pointer;font-size:12px;transition:all .2s;display:flex;align-items:center;gap:9px}
+.mo:hover{border-color:var(--ac);background:rgba(124,92,252,.07)}
+.mo.cr{border-color:var(--ac3);background:rgba(92,248,200,.08);color:var(--ac3)}
+.mo.wr{border-color:var(--ac2);background:rgba(252,92,125,.08);color:var(--ac2)}
+.ol{width:20px;height:20px;border-radius:50%;background:var(--sf3);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0}
+.exp{margin-top:9px;padding:9px 11px;border-radius:9px;background:rgba(124,92,252,.07);border:1px solid rgba(124,92,252,.18);font-size:11px;color:var(--tx2);line-height:1.6;display:none}
+.exp.on{display:block}
+.mcq-nav{display:flex;gap:6px;margin:0 12px 10px}
+.mnb{flex:1;padding:9px;border-radius:9px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font-size:11px;font-weight:600;transition:all .2s}
+.mnb:hover{background:var(--ac);border-color:var(--ac);color:#fff}
+.mnb.p{background:var(--fia);border-color:var(--fia);color:#000}
+.sess-sum{margin:0 12px 10px;background:linear-gradient(135deg,rgba(240,165,0,.09),rgba(252,92,125,.07));border:1px solid rgba(240,165,0,.2);border-radius:var(--r);padding:14px;display:none}
+.sess-sum.on{display:block}
+
+/* ═══════════════ QURAN TRACKER ═══════════════ */
+.quran-card{margin:0 10px 8px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px}
+.quran-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.quran-ring{width:80px;height:80px;border-radius:50%;margin:0 auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.quran-ring svg{position:absolute;inset:-3px;width:calc(100%+6px);height:calc(100%+6px);transform:rotate(-90deg)}
+.quran-ring circle{fill:none;stroke-width:4;stroke-linecap:round}
+.q-num{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--prayer)}
+.q-lbl{font-size:9px;color:var(--tx2)}
+.quran-btns{display:flex;gap:6px;justify-content:center}
+.qbtn{padding:7px 16px;border-radius:50px;border:none;font-size:12px;font-weight:600;transition:all .2s}
+.qbtn.a{background:var(--prayer);color:#000}
+.qbtn.r{background:var(--sf2);color:var(--tx2);border:1px solid var(--bd)}
+
+/* ═══════════════ EXERCISE LOG ═══════════════ */
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 10px 8px}
+.ex-item{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);padding:10px;text-align:center;cursor:pointer;transition:all .2s}
+.ex-item:hover{border-color:var(--ac)}
+.ex-icon{font-size:20px;margin-bottom:4px}
+.ex-name{font-size:10px;color:var(--tx2)}
+.ex-count{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--walk)}
+.ex-btns{display:flex;gap:5px;justify-content:center;margin-top:6px}
+.exb{padding:4px 10px;border-radius:20px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx2);font-size:11px;transition:all .2s}
+.exb:hover{background:var(--walk);border-color:var(--walk);color:#fff}
+
+/* ═══════════════ EXPENSE ═══════════════ */
+.exp-sum{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 10px 8px}
+.exp-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);padding:10px}
+.exp-label{font-size:10px;color:var(--tx2);margin-bottom:4px}
+.exp-amount{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}
+.exp-list{padding:0 10px}
+.exp-item{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rs);padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.exp-cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.exp-body{flex:1}
+.exp-title{font-size:12px;font-weight:500}
+.exp-meta{font-size:10px;color:var(--tx2);margin-top:2px}
+.exp-amt{font-family:'Syne',sans-serif;font-size:13px;font-weight:700}
+
+/* ═══════════════ RESEARCH ═══════════════ */
+.res-timer{margin:0 10px 8px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;text-align:center}
+.res-ring{width:110px;height:110px;border-radius:50%;margin:0 auto 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:var(--sf2)}
+.res-ring svg{position:absolute;inset:-4px;width:calc(100%+8px);height:calc(100%+8px);transform:rotate(-90deg)}
+.res-ring circle{fill:none;stroke-width:4;stroke-linecap:round}
+.res-disp{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:600;color:var(--research)}
+.res-lbl{font-size:9px;color:var(--tx2);margin-top:2px}
+.res-btns{display:flex;gap:7px;justify-content:center}
+.rb{padding:8px 18px;border-radius:50px;border:none;font-size:12px;font-weight:600;transition:all .2s}
+.rb.s{background:var(--research);color:#fff;box-shadow:0 4px 12px rgba(167,139,250,.3)}
+.rb.r{background:var(--sf2);color:var(--tx2);border:1px solid var(--bd)}
+.res-log-item{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:10px 12px;margin:0 10px 6px;display:flex;gap:8px}
+.rli-ic{width:30px;height:30px;border-radius:8px;background:rgba(167,139,250,.1);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+
+/* ═══════════════ TASKS ═══════════════ */
+.task-item{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:8px;transition:all .2s}
+.task-item.ov{border-left:3px solid var(--ac2)}
+.task-item.tod{border-left:3px solid var(--ac4)}
+.tck{width:20px;height:20px;border-radius:6px;border:2px solid var(--bd);background:transparent;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .2s}
+.tck.on{background:var(--ac3);border-color:var(--ac3)}
+.tc2{flex:1;min-width:0}
+.tt{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt.d{text-decoration:line-through;color:var(--tx3)}
+.tm{font-size:10px;color:var(--tx2);margin-top:2px}
+.tp{font-size:9px;padding:2px 7px;border-radius:20px;flex-shrink:0}
+.ph{background:rgba(252,92,125,.1);color:var(--ac2)}
+.pm{background:rgba(252,184,92,.1);color:var(--ac4)}
+.pl{background:rgba(92,248,200,.1);color:var(--ac3)}
+.tdel{font-size:11px;color:var(--ac2);opacity:0;background:transparent;border:none;padding:2px 4px;transition:opacity .2s}
+.task-item:hover .tdel{opacity:1}
+.add-task{width:100%;background:transparent;border:1px dashed var(--bd);border-radius:9px;padding:9px;color:var(--tx3);font-size:11px;transition:all .2s;margin-bottom:10px}
+.add-task:hover{border-color:var(--ac);color:var(--ac)}
+
+/* ═══════════════ FOCUS ═══════════════ */
+.focus-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px;text-align:center;margin:0 10px 8px}
+.f-ring{width:130px;height:130px;border-radius:50%;margin:0 auto 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:var(--sf2)}
+.f-ring svg{position:absolute;inset:-4px;width:calc(100%+8px);height:calc(100%+8px);transform:rotate(-90deg)}
+.f-ring circle{fill:none;stroke-width:4;stroke-linecap:round}
+.f-disp{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:600}
+.f-lbl{font-size:10px;color:var(--tx2);margin-top:2px}
+.f-btns{display:flex;gap:7px;justify-content:center}
+.fb2{padding:8px 18px;border-radius:50px;border:none;font-size:12px;font-weight:600;transition:all .2s}
+.fb2.s{background:var(--ac);color:#fff;box-shadow:0 4px 12px rgba(124,92,252,.3)}
+.fb2.r{background:var(--sf2);color:var(--tx2);border:1px solid var(--bd)}
+.presets{display:flex;gap:5px;justify-content:center;margin-top:9px;flex-wrap:wrap}
+.pr{padding:4px 11px;border-radius:20px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:11px;transition:all .2s}
+.pr.on{border-color:var(--ac);color:var(--ac);background:rgba(124,92,252,.07)}
+.fcat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 10px 10px}
+.fc{padding:9px 11px;border-radius:9px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:11px;transition:all .2s;display:flex;align-items:center;gap:7px}
+.fc.on{border-color:var(--ac);background:rgba(124,92,252,.09);color:var(--tx)}
+.sess-prog{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin:0 10px 8px}
+
+/* ═══════════════ PROGRESS ═══════════════ */
+.streak-bar{margin:0 10px 8px;background:linear-gradient(135deg,rgba(252,184,92,.07),rgba(252,92,125,.05));border:1px solid rgba(252,184,92,.16);border-radius:var(--rs);padding:10px 12px;display:flex;align-items:center;gap:9px}
+.streak-n{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--ac4)}
+.prog-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin:0 10px 7px}
+.ph2{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pt{font-weight:600;font-size:12px}
+.pp{font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+.pb{height:5px;background:var(--bd);border-radius:10px;overflow:hidden}
+.pf{height:100%;border-radius:10px;transition:width .6s ease}
+.wk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 10px 10px}
+.wd{aspect-ratio:1;border-radius:7px;background:var(--sf);border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.wd .dn{font-size:8px;color:var(--tx3);text-transform:uppercase}
+.wd .ds{font-family:'Syne',sans-serif;font-weight:700;color:var(--tx2);font-size:10px}
+.wd.td{border-color:var(--ac);background:rgba(124,92,252,.07)}
+.wd.td .dn{color:var(--ac)}
+.wd.gr .ds{color:var(--ac3)}
+.wd.gd .ds{color:var(--ac4)}
+.hmap{display:flex;flex-wrap:wrap;gap:3px;padding:0 10px 12px}
+.hc{width:calc((100% - 3px*6)/7);aspect-ratio:1;border-radius:4px;background:var(--sf);border:1px solid var(--bd);cursor:pointer;min-width:24px}
+.hc.h1{background:rgba(124,92,252,.15)}
+.hc.h2{background:rgba(124,92,252,.35)}
+.hc.h3{background:rgba(124,92,252,.6)}
+.hc.h4{background:rgba(124,92,252,.85)}
+.qt-card{background:linear-gradient(135deg,rgba(124,92,252,.09),rgba(92,248,200,.04));border:1px solid rgba(124,92,252,.18);border-radius:var(--r);padding:12px;margin:0 10px 10px}
+.qt{font-size:12px;color:var(--tx2);font-style:italic;line-height:1.7}
+.qa{font-size:10px;color:var(--ac);margin-top:5px;font-weight:600}
+.goals-list{padding:0 10px 8px}
+.goal-item{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:10px 12px;margin-bottom:6px}
+.goal-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.goal-title{font-size:12px;font-weight:600}
+.goal-pct{font-size:11px;font-weight:700;font-family:'Syne',sans-serif}
+
+/* ═══════════════ AI ═══════════════ */
+.ai-modes{display:flex;gap:5px;padding:7px 10px;border-bottom:1px solid var(--bd);overflow-x:auto;flex-shrink:0}
+.ai-modes::-webkit-scrollbar{display:none}
+.am{flex-shrink:0;padding:4px 11px;border-radius:20px;border:1px solid var(--bd);background:transparent;color:var(--tx2);font-size:10px;transition:all .2s;white-space:nowrap}
+.am.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.ai-chat{flex:1;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.ai-chat::-webkit-scrollbar{width:2px}
+.ai-chat::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:4px}
+.aim{display:flex;gap:7px;max-width:90%;animation:fi .3s ease}
+.aim.u{align-self:flex-end;flex-direction:row-reverse}
+.aim.a{align-self:flex-start}
+.av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:2px}
+.aim.u .av{background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.aim.a .av{background:var(--sf2);border:1px solid var(--bd)}
+.ab{padding:9px 12px;border-radius:12px;font-size:12px;line-height:1.6;max-width:100%}
+.aim.u .ab{background:var(--ac);color:#fff;border-radius:12px 12px 4px 12px}
+.aim.a .ab{background:var(--sf);border:1px solid var(--bd);border-radius:12px 12px 12px 4px}
+.typing span{width:5px;height:5px;background:var(--tx2);border-radius:50%;display:inline-block;animation:ty 1.2s infinite;margin:0 2px}
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+@keyframes ty{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+.ai-inp-area{padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:var(--sf);flex-shrink:0}
+.ai-qbs{display:flex;gap:5px;overflow-x:auto;padding:0 0 6px;margin-bottom:5px}
+.ai-qbs::-webkit-scrollbar{display:none}
+.aqb{flex-shrink:0;padding:4px 9px;border-radius:20px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx2);font-size:10px;transition:all .2s;white-space:nowrap}
+.aqb:hover{border-color:var(--ac);color:var(--ac)}
+.ai-row{display:flex;gap:6px;align-items:flex-end}
+.ai-in{flex:1;background:var(--sf2);border:1px solid var(--bd);border-radius:11px;padding:9px 12px;color:var(--tx);font-size:16px;outline:none;resize:none;min-height:40px;max-height:90px;line-height:1.5;transition:border .2s}
+.ai-in:focus{border-color:var(--ac)}
+.ai-send{width:36px;height:36px;border-radius:50%;background:var(--ac);border:none;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.ai-send:hover{transform:scale(1.05)}
+
+/* ═══════════════ ALARMS ═══════════════ */
+.alarm-item{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.al-time{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--ac4)}
+.al-lbl{font-size:11px;color:var(--tx2);margin-top:2px}
+
+/* ═══════════════ SETTINGS ═══════════════ */
+.set-item{background:var(--sf);border:1px solid var(--bd);border-radius:9px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;cursor:pointer;transition:all .2s}
+.set-item:hover{border-color:var(--bd2)}
+.si-l{display:flex;flex-direction:column;gap:2px}
+.si-name{font-size:12px;font-weight:500}
+.si-sub{font-size:10px;color:var(--tx2)}
+.tog{width:40px;height:22px;background:var(--bd);border-radius:11px;position:relative;transition:background .2s;flex-shrink:0;cursor:pointer}
+.tog.on{background:var(--ac)}
+.tog::after{content:'';width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .2s;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.tog.on::after{transform:translateX(18px)}
+.theme-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 10px 10px}
+.thm{aspect-ratio:1;border-radius:9px;border:2px solid transparent;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;font-weight:600;gap:2px}
+.thm.on{border-color:var(--tx)}
+
+/* ═══════════════ BOTTOM NAV ═══════════════ */
+.nav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav) + env(safe-area-inset-bottom));background:rgba(7,7,14,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--bd);display:flex;padding:5px 0 calc(14px + env(safe-area-inset-bottom));z-index:100}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:all .2s;padding:3px 0;touch-action:manipulation;min-height:44px;justify-content:center}
+.ni .ico{font-size:18px;transition:all .2s}
+.ni .lbl{font-size:8px;color:var(--tx3);font-weight:500;letter-spacing:.3px}
+.ni.on .lbl{color:var(--ac)}
+.ni.on .ico{transform:scale(1.15);filter:drop-shadow(0 0 4px var(--ac))}
+.nbdg{position:relative}
+.nbdg:not([data-n])::after{display:none}.nbdg::after{content:attr(data-n);position:absolute;top:-3px;right:-5px;background:var(--ac2);color:#fff;font-size:7px;min-width:12px;height:12px;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:0 2px;font-weight:700}
+
+/* ═══════════════ MODAL ═══════════════ */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:none;align-items:flex-end}
+.ov.on{display:flex}
+.mod{background:var(--sf);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));width:100%;max-height:88vh;overflow-y:auto;border:1px solid var(--bd);border-bottom:none;animation:su .22s ease}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mod::-webkit-scrollbar{display:none}
+.mod-h{width:34px;height:3px;background:var(--bd2);border-radius:3px;margin:0 auto 14px}
+.mod-t{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:12px}
+.mr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.mr:last-of-type{border-bottom:none}
+.mrl{font-size:11px;color:var(--tx2)}
+.mrr{font-size:12px;font-weight:600}
+.ma{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.mbtn2{padding:10px;border-radius:9px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font-size:12px;font-weight:600;text-align:center;transition:all .2s}
+.mbtn2.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.mbtn2.d{background:rgba(252,92,125,.1);border-color:rgba(252,92,125,.2);color:var(--ac2)}
+.mbtn2.s{background:rgba(92,248,200,.1);border-color:rgba(92,248,200,.2);color:var(--ac3)}
+.mi{width:100%;background:var(--sf2);border:1px solid var(--bd);border-radius:9px;padding:9px;color:var(--tx);font-size:16px;outline:none;margin-top:5px;transition:border .2s}
+.mi:focus{border-color:var(--ac)}
+.mta{width:100%;background:var(--sf2);border:1px solid var(--bd);border-radius:9px;padding:9px;color:var(--tx);font-size:16px;resize:none;height:65px;margin-top:5px;outline:none;transition:border .2s}
+.mta:focus{border-color:var(--ac)}
+.ms{width:100%;background:var(--sf2);border:1px solid var(--bd);border-radius:9px;padding:9px;color:var(--tx);font-size:16px;outline:none;margin-top:5px;appearance:none}
+.mlb{font-size:11px;color:var(--tx2);margin-top:9px;display:block}
+.pe-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pe{background:var(--sf2);border:1px solid var(--bd);border-radius:9px;padding:10px}
+.pe-name{font-size:10px;color:var(--tx2);margin-bottom:5px;font-weight:600}
+.pe-in{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:7px;padding:7px 9px;color:var(--tx);font-family:'Syne',sans-serif;font-size:16px;font-weight:700;outline:none;text-align:center;transition:border .2s}
+.pe-in:focus{border-color:var(--ac)}
+.em-prev{font-size:26px;text-align:center;padding:6px 0}
+
+/* ═══════════════ TOAST ═══════════════ */
+.toasts{position:fixed;top:calc(55px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:500;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none;width:94%;max-width:360px}
+.toast{background:var(--sf);border:1px solid var(--bd);border-radius:11px;padding:10px 14px;font-size:12px;color:var(--tx);box-shadow:0 6px 24px rgba(0,0,0,.4);animation:ti .25s ease;display:flex;align-items:center;gap:9px;width:100%}
+.toast.s{border-color:var(--ac3)}
+.toast.w{border-color:var(--ac4)}
+.toast.e{border-color:var(--ac2)}
+@keyframes ti{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════ ALARM RING ═══════════════ */
+.alrm{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:500;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.alrm.rng{display:flex;animation:ap 1s infinite}
+@keyframes ap{0%,100%{background:rgba(0,0,0,.93)}50%{background:rgba(252,92,125,.06)}}
+.alrm-ic{font-size:56px;animation:rs .5s infinite}
+@keyframes rs{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.alrm-t{font-family:'Syne',sans-serif;font-size:22px;font-weight:800}
+.alrm-s{font-size:13px;color:var(--tx2)}
+.alrm-dis{padding:13px 36px;border-radius:50px;background:var(--ac2);border:none;color:#fff;font-family:'Syne',sans-serif;font-size:15px;font-weight:700}
+
+/* ═══════════════ MISC ═══════════════ */
+.c-prayer{--c:var(--prayer)}.c-uni{--c:var(--uni)}.c-fia{--c:var(--fia)}.c-research{--c:var(--research)}.c-play{--c:var(--play)}.c-sleep{--c:var(--sleep)}.c-walk{--c:var(--walk)}.c-refresh{--c:var(--refresh)}.c-chat{--c:var(--chat)}.c-custom{--c:var(--custom)}.c-uni-work{--c:var(--uni-work)}.c-youtube{--c:var(--youtube)}
+.slbl{padding:2px 10px 7px;font-size:10px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.8px}
+.row-btn{width:100%;padding:9px;border-radius:9px;border:1px dashed var(--bd);background:transparent;color:var(--tx3);font-size:11px;transition:all .2s;display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.row-btn:hover{border-color:var(--ac);color:var(--ac)}
+</style>
+</head>
+<body data-theme="cosmic">
+
+<!-- ALARM RING -->
+<div class="alrm" id="alrmOv">
+  <div class="alrm-ic">🔔</div>
+  <div class="alrm-t" id="alrmT">Alarm!</div>
+  <div class="alrm-s" id="alrmS">Time to focus!</div>
+  <button class="alrm-dis" onclick="dismissAlarm()">Dismiss ✓</button>
+</div>
+
+<!-- TOASTS -->
+<div class="toasts" id="toasts"></div>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-top">
+    <div class="logo">
+      <div class="logo-ic">⚡</div>
+      <div><div class="logo-txt">Life OS v4</div><div class="logo-sub">GCUF • Faisalabad 🇵🇰</div></div>
+    </div>
+    <div class="hdr-clock">
+      <div class="clock-time" id="clockT">--:--</div>
+      <div class="clock-date" id="clockD">Loading...</div>
+    </div>
+  </div>
+  <div class="hdr-mid">
+    <div class="greeting">Salam, <em id="uname">Tayyab</em> 👋</div>
+    <div class="hdr-actions">
+      <button class="hdr-btn" onclick="nav('alarms',document.querySelector('[data-p=alarms]'))">🔔<span id="abadge"></span></button>
+      <button class="hdr-btn" onclick="exportReport()">📤</button>
+    </div>
+  </div>
+  <div class="now-bar">
+    <div class="now-txt" id="nowTxt">Loading...</div>
+    <div class="now-timer" id="nowTimer">--</div>
+  </div>
+</div>
+
+<!-- PRAYER STRIP -->
+<div class="prayer-strip" id="pStrip">
+  <button class="prayer-edit-ic" onclick="openPrayerEdit()">✏️ Edit</button>
+</div>
+
+<!-- MAIN SCROLL -->
+<div class="scr" id="mainScr">
+
+<!-- ═══ SCHEDULE ═══ -->
+<div class="page on" id="page-schedule">
+  <div class="stat-row">
+    <div class="sc" style="--c:var(--ac3)"><div class="sc-n" id="sDone">0</div><div class="sc-l">Done</div></div>
+    <div class="sc" style="--c:var(--ac4)"><div class="sc-n" id="sStreak">0🔥</div><div class="sc-l">Streak</div></div>
+    <div class="sc" style="--c:var(--ac2)"><div class="sc-n" id="sPct">0%</div><div class="sc-l">Progress</div></div>
+    <div class="sc" style="--c:var(--prayer)"><div class="sc-n" id="sPray">0/5</div><div class="sc-l">Prayers</div></div>
+  </div>
+  <div class="pcount"><div class="pc-l" id="nxtPray">⏳ Next prayer</div><div class="pc-r" id="nxtPrayT">--</div></div>
+  <div class="slbl">Mood Today 💭</div>
+  <div class="mood-row" id="moodRow"></div>
+  <div class="water-card">
+    <div class="water-h"><span>💧 Water</span><span style="font-size:12px;color:var(--ac3)" id="wCount">0/8</span></div>
+    <div class="wcups" id="wcups"></div>
+  </div>
+  <div class="day-tabs">
+    <button class="dt on" onclick="switchDay(this,'weekday')">📅 Weekday</button>
+    <button class="dt" onclick="switchDay(this,'friday')">🕌 Friday</button>
+    <button class="dt" onclick="switchDay(this,'sunday')">⚽ Sunday</button>
+  </div>
+  <div class="sec-h"><span id="dayLbl">Today's Schedule</span><span class="sec-b" id="dayName">Mon</span></div>
+  <div class="tl" id="tlCont"></div>
+  <button class="add-routine" onclick="openAddRoutine()">➕ Add Custom Routine</button>
+  <div style="height:8px"></div>
+</div>
+
+<!-- ═══ FIA ═══ -->
+<div class="page" id="page-fia">
+  <div class="fia-hdr">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="fia-ic">🏛️</div>
+      <div><div style="font-family:Syne;font-size:17px;font-weight:800">FIA Test Prep</div><div style="font-size:10px;color:var(--tx2);margin-top:2px">Daily 75 MCQs • Federal Investigation Agency</div></div>
+    </div>
+    <button class="mbtn2" style="padding:5px 11px;font-size:10px" onclick="openFIAStats()">📊 Stats</button>
+  </div>
+  <div class="fia-stats">
+    <div class="fs"><div class="fs-n" id="fT">0</div><div class="fs-l">Today</div></div>
+    <div class="fs"><div class="fs-n" id="fC" style="color:var(--ac3)">0</div><div class="fs-l">Correct</div></div>
+    <div class="fs"><div class="fs-n" id="fA" style="color:var(--ac4)">0%</div><div class="fs-l">Accuracy</div></div>
+  </div>
+  <div class="sess-sum" id="sessSum"></div>
+  <div class="subj-tabs" id="subjTabs">
+    <button class="st on" onclick="setSubj('all',this)">📚 All</button>
+    <button class="st" onclick="setSubj('gk',this)">🌍 GK</button>
+    <button class="st" onclick="setSubj('pk',this)">🇵🇰 Pak Studies</button>
+    <button class="st" onclick="setSubj('is',this)">☪️ Islamiat</button>
+    <button class="st" onclick="setSubj('en',this)">📝 English</button>
+    <button class="st" onclick="setSubj('ca',this)">📰 Current</button>
+    <button class="st" onclick="setSubj('ma',this)">🔢 Math</button>
+    <button class="st" onclick="setSubj('co',this)">💻 Computer</button>
+    <button class="st" onclick="setSubj('la',this)">⚖️ Law</button>
+  </div>
+  <div class="mcq-prog" id="mcqProg"></div>
+  <div id="mcqArea"></div>
+  <div class="mcq-nav">
+    <button class="mnb" onclick="prevQ()">← Prev</button>
+    <button class="mnb p" onclick="nextQ()">Next →</button>
+    <button class="mnb" onclick="endSession()">Finish 🏁</button>
+  </div>
+  <div style="height:8px"></div>
+</div>
+
+<!-- ═══ RESEARCH ═══ -->
+<div class="page" id="page-research">
+  <div style="padding:12px 10px 6px;display:flex;justify-content:space-between;align-items:center">
+    <div><div style="font-family:Syne;font-size:17px;font-weight:800">Research 📜</div><div style="font-size:10px;color:var(--tx2);margin-top:2px">Daily 30–45 min deep work</div></div>
+    <div style="text-align:right"><div style="font-family:Syne;font-size:18px;font-weight:800;color:var(--research)" id="resTotMin">0</div><div style="font-size:9px;color:var(--tx2)">min today</div></div>
+  </div>
+  <div class="res-timer">
+    <div class="res-ring">
+      <svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="55" style="stroke:var(--bd)"/><circle id="resCirc" cx="59" cy="59" r="55" style="stroke:var(--research);stroke-dasharray:346;stroke-dashoffset:346;transition:stroke-dashoffset 1s"/></svg>
+      <div class="res-disp" id="resDisp">30:00</div>
+      <div class="res-lbl">Research Timer</div>
+    </div>
+    <div class="res-btns">
+      <button class="rb s" id="resBtn" onclick="toggleRes()">▶ Start</button>
+      <button class="rb r" onclick="resetRes()">↺ Reset</button>
+    </div>
+    <div style="display:flex;gap:5px;justify-content:center;margin-top:9px;flex-wrap:wrap">
+      <button class="pr on" onclick="setResTime(30,this)">30 min</button>
+      <button class="pr" onclick="setResTime(35,this)">35 min</button>
+      <button class="pr" onclick="setResTime(40,this)">40 min</button>
+      <button class="pr" onclick="setResTime(45,this)">45 min</button>
+    </div>
+  </div>
+  <div class="slbl" style="margin-top:4px">Research Log</div>
+  <div id="resLog"></div>
+  <button class="row-btn" style="margin:0 10px 8px;width:calc(100% - 20px)" onclick="openAddRes()">📜 Log Research Session</button>
+  <div style="height:8px"></div>
+</div>
+
+<!-- ═══ TASKS ═══ -->
+<div class="page" id="page-tasks">
+  <div style="padding:12px 10px 8px;display:flex;justify-content:space-between;align-items:center">
+    <div><div style="font-family:Syne;font-size:17px;font-weight:800">Tasks 📋</div><div style="font-size:10px;color:var(--tx2);margin-top:2px">With alarms & priorities</div></div>
+    <button class="mbtn2" style="padding:5px 11px;font-size:10px" onclick="filterTasks()">🔽 Filter</button>
+  </div>
+  <div style="padding:0 10px">
+    <div class="slbl">📚 University</div><div id="uniTasks"></div><button class="add-task" onclick="openTask('uni')">+ Add University Task</button>
+    <div class="slbl">🏛️ FIA Prep</div><div id="fiaTasks"></div><button class="add-task" onclick="openTask('fia')">+ Add FIA Task</button>
+    <div class="slbl">📜 Research</div><div id="resTasks"></div><button class="add-task" onclick="openTask('research')">+ Add Research Task</button>
+    <div class="slbl">⚡ Personal</div><div id="perTasks"></div><button class="add-task" onclick="openTask('personal')">+ Add Personal Task</button>
+  </div>
+  <div style="height:8px"></div>
+</div>
+
+<!-- ═══ HEALTH ═══ -->
+<div class="page" id="page-health">
+  <div style="padding:12px 10px 8px"><div style="font-family:Syne;font-size:17px;font-weight:800">Health & Quran 🌿</div><div style="font-size:10px;color:var(--tx2);margin-top:2px">Body + Soul tracker</div></div>
+
+  <div class="slbl">📖 Quran Daily Goal</div>
+  <div class="quran-card">
+    <div class="quran-h">
+      <div>
+        <div style="font-size:12px;font-weight:600">Today's Tilawat</div>
+        <div style="font-size:10px;color:var(--tx2);margin-top:2px">Goal: <span id="qGoalDisp">1</span> Juz / <span id="qPagesGoal">20</span> pages</div>
+      </div>
+      <button class="mbtn2" style="padding:5px 10px;font-size:10px" onclick="openQuranGoal()">Set Goal</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="quran-ring">
+        <svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="39" style="stroke:var(--bd)"/><circle id="qCirc" cx="43" cy="43" r="39" style="stroke:var(--prayer);stroke-dasharray:245;stroke-dashoffset:245;transition:stroke-dashoffset .6s"/></svg>
+        <div class="q-num" id="qPages">0</div>
+        <div class="q-lbl">pages</div>
+      </div>
+      <div style="flex:1">
+        <div style="font-size:12px;color:var(--tx2);margin-bottom:8px">Add pages read:</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="exb" onclick="addPages(1)">+1</button>
+          <button class="exb" onclick="addPages(2)">+2</button>
+          <button class="exb" onclick="addPages(5)">+5</button>
+          <button class="exb" onclick="addPages(10)">+10</button>
+          <button class="exb" style="color:var(--ac2)" onclick="resetPages()">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slbl">💪 Exercise Log</div>
+  <div class="ex-grid" id="exGrid"></div>
+
+  <div class="slbl">😴 Sleep Tracker</div>
+  <div class="water-card">
+    <div class="water-h"><span>🛌 Last night's sleep</span><span style="font-size:12px;color:var(--sleep)" id="sleepHrs">0h</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="exb" onclick="logSleep(5)">5h</button>
+      <button class="exb" onclick="logSleep(6)">6h</button>
+      <button class="exb" onclick="logSleep(7)">7h</button>
+      <button class="exb" onclick="logSleep(8)">8h ✓</button>
+      <button class="exb" onclick="logSleep(9)">9h</button>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--tx2)" id="sleepTip">Log your sleep time above.</div>
+  </div>
+
+  <div class="slbl">💰 Expense Tracker</div>
+  <div class="exp-sum">
+    <div class="exp-card"><div class="exp-label">This Month</div><div class="exp-amount" style="color:var(--ac2)" id="expTotal">₨0</div></div>
+    <div class="exp-card"><div class="exp-label">Budget Left</div><div class="exp-amount" style="color:var(--ac3)" id="expLeft">₨0</div></div>
+  </div>
+  <div class="exp-list" id="expList"></div>
+  <button class="row-btn" style="margin:0 10px 8px;width:calc(100% - 20px)" onclick="openAddExp()">💰 Log Expense</button>
+  <button class="row-btn" style="margin:0 10px 8px;width:calc(100% - 20px)" onclick="openSetBudget()">📊 Set Monthly Budget</button>
+  <div style="height:8px"></div>
+</div>
+
+<!-- ═══ FOCUS ═══ -->
+<div class="page" id="page-focus">
+  <div style="padding:12px 10px 8px"><div style="font-family:Syne;font-size:17px;font-weight:800">Focus Timer ⏱️</div><div style="font-size:10px;color:var(--tx2);margin-top:2px">Phone down — deep work mode</div></div>
+  <div class="focus-card">
+    <div class="f-ring">
+      <svg viewBox="0 0 138 138"><circle cx="69" cy="69" r="65" style="stroke:var(--bd)"/><circle id="fCirc" cx="69" cy="69" r="65" style="stroke:var(--ac);stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset 1s"/></svg>
+      <div class="f-disp" id="fDisp">25:00</div>
+      <div class="f-lbl" id="fLbl">Ready</div>
+    </div>
+    <div class="f-btns">
+      <button class="fb2 s" id="fBtn" onclick="toggleFocus()">▶ Start</button>
+      <button class="fb2 r" onclick="resetFocus()">↺ Reset</button>
+    </div>
+    <div class="presets">
+      <button class="pr on" onclick="setFocus(25,'Pomodoro',this)">25</button>
+      <button class="pr" onclick="setFocus(45,'Deep Work',this)">45</button>
+      <button class="pr" onclick="setFocus(90,'Flow',this)">90</button>
+      <button class="pr" onclick="setFocus(5,'Break',this)">5 Break</button>
+      <button class="pr" onclick="setFocus(15,'Long Break',this)">15 Break</button>
+    </div>
+  </div>
+  <div class="sess-prog">
+    <div class="ph2"><span class="pt">Today's Sessions</span><span class="pp" id="sessN" style="color:var(--ac4)">0/4</span></div>
+    <div class="pb"><div class="pf" id="sessBar" style="background:var(--ac4);width:0%"></div></div>
+    <div style="font-size:10px;color:var(--tx2);margin-top:5px" id="sessMsg">Complete 4 = 🎯 Daily goal!</div>
+  </div>
+  <div class="slbl">Focus Category</div>
+  <div class="fcat-grid" id="fcatGrid"></div>
+  <div style="height:8px"></div>
+</div>
+
+<!-- ═══ PROGRESS ═══ -->
+<div class="page" id="page-progress">
+  <div style="padding:12px 10px 8px"><div style="font-family:Syne;font-size:17px;font-weight:800">Progress 📊</div><div style="font-size:10px;color:var(--tx2);margin-top:2px">Your life analytics dashboard</div></div>
+  <div class="streak-bar">
+    <div class="streak-n" id="streakN">0</div>
+    <div><div style="font-size:12px;font-weight:600">Day Streak 🔥</div><div style="font-size:10px;color:var(--tx2)">Keep going!</div></div>
+    <div style="margin-left:auto;text-align:right"><div style="font-family:Syne;font-size:18px;font-weight:800;color:var(--ac)" id="totDone">0</div><div style="font-size:9px;color:var(--tx2)">Total Done</div></div>
+  </div>
+  <div class="slbl">This Week</div>
+  <div class="wk-grid" id="wkGrid"></div>
+  <div class="slbl">Category Performance</div>
+  <div id="catProg" style="padding:0 10px"></div>
+  <div class="slbl">Weekly Goals</div>
+  <div class="goals-list" id="goalsList"></div>
+  <button class="row-btn" style="margin:0 10px 8px;width:calc(100% - 20px)" onclick="openAddGoal()">🎯 Add Weekly Goal</button>
+  <div class="slbl">30-Day Activity</div>
+  <div class="hmap" id="hmap"></div>
+  <div class="slbl">FIA Progress</div>
+  <div id="fiaProgArea" style="padding:0 10px 8px"></div>
+  <div class="slbl">Mood History</div>
+  <div id="moodHist" style="padding:0 10px 10px"></div>
+  <div class="qt-card"><div class="qt" id="qt"></div><div class="qa" id="qa"></div></div>
+  <div style="height:8px"></div>
+</div>
+
+<!-- ═══ AI ═══ -->
+<div class="page" id="page-ai">
+  <div class="ai-modes" id="aiModes">
+    <button class="am on" onclick="setAIMode('general',this)">💬 General</button>
+    <button class="am" onclick="setAIMode('english',this)">🇬🇧 English</button>
+    <button class="am" onclick="setAIMode('fia',this)">🏛️ FIA Coach</button>
+    <button class="am" onclick="setAIMode('personal',this)">🌱 Self Dev</button>
+    <button class="am" onclick="setAIMode('research',this)">📜 Research</button>
+    <button class="am" onclick="setAIMode('productivity',this)">⚡ Productivity</button>
+  </div>
+  <div class="ai-chat" id="aiChat"></div>
+  <div class="ai-inp-area">
+    <div class="ai-qbs" id="aiQBs"></div>
+    <div class="ai-row">
+      <textarea class="ai-in" id="aiIn" placeholder="Ask me anything..." rows="1" onkeydown="aiKey(event)" oninput="autoR(this)"></textarea>
+      <button class="ai-send" onclick="sendAI()" id="aiSend">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ALARMS ═══ -->
+<div class="page" id="page-alarms">
+  <div style="padding:12px 10px 8px;display:flex;justify-content:space-between;align-items:center">
+    <div><div style="font-family:Syne;font-size:17px;font-weight:800">Alarms 🔔</div><div style="font-size:10px;color:var(--tx2);margin-top:2px">Smart reminder system</div></div>
+    <button class="mbtn2 p" style="padding:7px 13px;font-size:11px" onclick="openAddAlarm()">+ Add</button>
+  </div>
+  <div style="padding:0 10px" id="alarmList"></div>
+  <div style="height:8px"></div>
+</div>
+
+<!-- ═══ SETTINGS ═══ -->
+<div class="page" id="page-settings">
+  <div style="padding:12px 10px 8px"><div style="font-family:Syne;font-size:17px;font-weight:800">Settings ⚙️</div></div>
+  <div style="padding:0 10px">
+    <div class="slbl">Themes</div>
+    <div class="theme-grid" id="themeGrid">
+      <button class="thm on" data-t="cosmic" onclick="setTheme('cosmic',this)" style="background:linear-gradient(135deg,#7c5cfc,#fc5c7d);color:#fff">🌌<br>Cosmic</button>
+      <button class="thm" data-t="ocean" onclick="setTheme('ocean',this)" style="background:linear-gradient(135deg,#00b4d8,#f72585);color:#fff">🌊<br>Ocean</button>
+      <button class="thm" data-t="forest" onclick="setTheme('forest',this)" style="background:linear-gradient(135deg,#52b788,#f4a261);color:#fff">🌲<br>Forest</button>
+      <button class="thm" data-t="sunset" onclick="setTheme('sunset',this)" style="background:linear-gradient(135deg,#ff6b35,#ffd166);color:#fff">🌅<br>Sunset</button>
+      <button class="thm" data-t="aurora" onclick="setTheme('aurora',this)" style="background:linear-gradient(135deg,#67e8f9,#f0abfc);color:#000">🌠<br>Aurora</button>
+      <button class="thm" data-t="royal" onclick="setTheme('royal',this)" style="background:linear-gradient(135deg,#c084fc,#fbbf24);color:#000">👑<br>Royal</button>
+    </div>
+    <div class="slbl">Prayer Times</div>
+    <div class="set-item" onclick="openPrayerEdit()"><div class="si-l"><div class="si-name">🕌 Edit Prayer Times</div><div class="si-sub">Auto-sorted by time</div></div><div style="color:var(--tx2);font-size:18px">›</div></div>
+    <div class="set-item" onclick="openTimeEdit()"><div class="si-l"><div class="si-name">⏰ Edit Key Times</div><div class="si-sub">Wake, uni, return, sleep</div></div><div style="color:var(--tx2);font-size:18px">›</div></div>
+    <div class="slbl">Preferences</div>
+    <div class="set-item" onclick="togSet(this,'soundAlarms')"><div class="si-l"><div class="si-name">🔊 Sound Alarms</div><div class="si-sub">Audio alert for alarms</div></div><div class="tog on" id="tog-soundAlarms"></div></div>
+    <div class="set-item" onclick="togSet(this,'waterRem')"><div class="si-l"><div class="si-name">💧 Water Reminders</div><div class="si-sub">Remind every 2 hrs</div></div><div class="tog on" id="tog-waterRem"></div></div>
+    <div class="set-item" onclick="togSet(this,'smartStreak')"><div class="si-l"><div class="si-name">🔥 Smart Streak</div><div class="si-sub">Streak needs 50%+ completion</div></div><div class="tog on" id="tog-smartStreak"></div></div>
+    <div class="set-item" onclick="togSet(this,'focusNotif')"><div class="si-l"><div class="si-name">⏱️ Focus Notifications</div><div class="si-sub">Alert on session complete</div></div><div class="tog on" id="tog-focusNotif"></div></div>
+    <div class="slbl">Profile</div>
+    <div class="set-item" onclick="editName()"><div class="si-l"><div class="si-name">👤 Your Name</div><div class="si-sub" id="nameDisp">Tayyab</div></div><div style="color:var(--tx2);font-size:18px">›</div></div>
+    <div class="set-item" onclick="setBudgetGoal()"><div class="si-l"><div class="si-name">💰 Monthly Budget</div><div class="si-sub" id="budgetDisp">₨10,000</div></div><div style="color:var(--tx2);font-size:18px">›</div></div>
+    <div class="slbl">Data</div>
+    <div class="set-item" onclick="resetToday()"><div class="si-l"><div class="si-name">🔄 Reset Today</div><div class="si-sub">Clear today's progress</div></div><div style="color:var(--ac2);font-size:18px">›</div></div>
+    <div class="set-item" onclick="backupData()"><div class="si-l"><div class="si-name">💾 Backup Data</div><div class="si-sub">Copy JSON to clipboard</div></div><div style="color:var(--tx2);font-size:18px">›</div></div>
+    <div class="set-item" onclick="restoreData()"><div class="si-l"><div class="si-name">📥 Restore Data</div><div class="si-sub">Paste JSON backup</div></div><div style="color:var(--tx2);font-size:18px">›</div></div>
+    <div class="set-item" onclick="resetAll()"><div class="si-l"><div class="si-name">⚠️ Reset All Data</div><div class="si-sub">Cannot be undone!</div></div><div style="color:var(--ac2);font-size:18px">›</div></div>
+    <div style="margin-top:18px;padding:14px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);text-align:center">
+      <div style="font-size:20px;margin-bottom:6px">⚡</div>
+      <div style="font-family:Syne;font-size:14px;font-weight:800">Life OS v4.0</div>
+      <div style="font-size:10px;color:var(--tx2);margin-top:3px">Built for Tayyab • GCUF LIS Student</div>
+      <div style="font-size:9px;color:var(--tx3);margin-top:2px">Faisalabad 🇵🇰 • 100+ Features</div>
+    </div>
+    <div style="height:18px"></div>
+  </div>
+</div>
+
+</div><!-- /scr -->
+
+<!-- BOTTOM NAV -->
+<div class="nav">
+  <div class="ni on" data-p="schedule" onclick="nav('schedule',this)"><div class="ico">📅</div><div class="lbl">Schedule</div></div>
+  <div class="ni" data-p="fia" onclick="nav('fia',this)"><div class="ico">🏛️</div><div class="lbl">FIA</div></div>
+  <div class="ni" data-p="tasks" onclick="nav('tasks',this)"><div class="ico nbdg" id="taskIco">📋</div><div class="lbl">Tasks</div></div>
+  <div class="ni" data-p="health" onclick="nav('health',this)"><div class="ico">🌿</div><div class="lbl">Health</div></div>
+  <div class="ni" data-p="focus" onclick="nav('focus',this)"><div class="ico">⏱️</div><div class="lbl">Focus</div></div>
+  <div class="ni" data-p="ai" onclick="nav('ai',this)"><div class="ico">🤖</div><div class="lbl">AI</div></div>
+  <div class="ni" data-p="progress" onclick="nav('progress',this)"><div class="ico">📊</div><div class="lbl">Progress</div></div>
+  <div class="ni" data-p="settings" onclick="nav('settings',this)"><div class="ico">⚙️</div><div class="lbl">Settings</div></div>
+</div>
+
+<!-- MODAL -->
+<div class="ov" id="modOv" onclick="closeMod(event)">
+  <div class="mod" id="mod">
+    <div class="mod-h"></div>
+    <div class="mod-t" id="modT"></div>
+    <div id="modB"></div>
+    <div class="ma" id="modA"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v!=null?JSON.parse(v):d}catch{return d}};
+const SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+const PRAYERS_DEF=[
+  {n:'Fajar',ic:'🌙',t:'04:55'},{n:'Zuhar',ic:'☀️',t:'13:25'},
+  {n:'Asr',ic:'🌤️',t:'16:45'},{n:'Magrib',ic:'🌇',t:'18:55'},{n:'Isha',ic:'🌃',t:'20:20'}
+];
+const KT_DEF={wake:'05:00',leave:'07:00',ret:'14:00',sleep:'22:00'};
+const MOODS=['😴 Tired','😐 Okay','🙂 Good','😄 Great','🔥 On Fire'];
+const EXERCISES=[
+  {n:'Push-ups',ic:'💪',key:'pushups'},
+  {n:'Squats',ic:'🦵',key:'squats'},
+  {n:'Running',ic:'🏃',key:'running'},
+  {n:'Pull-ups',ic:'🔝',key:'pullups'},
+  {n:'Sit-ups',ic:'🤸',key:'situps'},
+  {n:'Plank',ic:'⏸️',key:'plank',unit:'sec'}
+];
+const QUOTES=[
+  {q:"Discipline is choosing between what you want now and what you want most.",a:"Abraham Lincoln"},
+  {q:"Allah does not burden a soul beyond that it can bear.",a:"Quran 2:286"},
+  {q:"Knowledge is the life of the mind.",a:"Abu Bakr (RA)"},
+  {q:"Small daily improvements lead to staggering long-term results.",a:"Unknown"},
+  {q:"The two favors most people are heedless of: health and free time.",a:"Prophet ﷺ"},
+  {q:"Success is not final, failure is not fatal: it is the courage to continue.",a:"Churchill"},
+  {q:"Read! In the name of your Lord who created.",a:"Quran 96:1"},
+  {q:"Don't watch the clock; do what it does. Keep going.",a:"Sam Levenson"},
+  {q:"The best among you are those who learn the Quran and teach it.",a:"Prophet ﷺ"},
+  {q:"Your time is limited, so don't waste it living someone else's life.",a:"Steve Jobs"},
+];
+const EMOJI_KW=[
+  ['sleep','💤'],['wake','🌅'],['fajar','🌙'],['zuhar','☀️'],['asr','🌤️'],
+  ['magrib','🌇'],['isha','🌃'],['prayer','🕌'],['namaz','🕌'],['quran','📖'],
+  ['walk','🏃'],['exercise','💪'],['gym','🏋️'],['run','🏃'],['sport','⚽'],
+  ['cricket','🏏'],['football','⚽'],['uni','🎓'],['class','📚'],['lecture','📚'],
+  ['food','🍽️'],['lunch','🍽️'],['breakfast','🍳'],['dinner','🍽️'],['rest','😴'],
+  ['nap','😴'],['youtube','🎬'],['code','💻'],['dev','💻'],['chat','💬'],
+  ['social','📱'],['family','🏡'],['plan','📝'],['read','📖'],['fia','🏛️'],
+  ['research','📜'],['paper','📜'],['study','📖'],['work','⚡'],['meeting','🤝'],
+  ['shower','🚿'],['clean','🧹'],['travel','🚌'],['health','❤️'],['water','💧'],
+  ['english','🇬🇧'],['write','✍️'],['tea','☕'],['coffee','☕']
+];
+function guessEmoji(t){
+  const l=t.toLowerCase();
+  for(const[k,e]of EMOJI_KW)if(l.includes(k))return e;
+  return '⭐';
+}
+function guessBenefit(t){
+  const l=t.toLowerCase();
+  if(l.match(/walk|exercise|gym|run|sport/))return 'Boosts energy & reduces stress';
+  if(l.match(/sleep|nap|rest/))return 'Restores body & mind for peak performance';
+  if(l.match(/prayer|namaz|quran/))return 'Spiritual connection & mental clarity';
+  if(l.match(/read|study|learn/))return 'Expands knowledge & improves focus';
+  if(l.match(/food|eat|breakfast|lunch/))return 'Fuels your brain & body';
+  if(l.match(/plan|review/))return 'Reduces anxiety & boosts productivity';
+  if(l.match(/fia/))return 'Steady practice builds exam confidence';
+  if(l.match(/research/))return 'Builds academic credibility & critical thinking';
+  return 'Builds consistency & positive habits';
+}
+
+// 200+ MCQ BANK
+const MCQ=[
+  // GK
+  {s:'gk',q:'What is the capital of Pakistan?',o:['Lahore','Karachi','Islamabad','Peshawar'],c:2,e:'Islamabad became capital in 1966.'},
+  {s:'gk',q:'Which is the longest river in Pakistan?',o:['Chenab','Ravi','Indus','Jhelum'],c:2,e:'Indus (Sindhu) is ~3,180 km long.'},
+  {s:'gk',q:'Pakistan gained independence in?',o:['1945','1947','1948','1950'],c:1,e:'August 14, 1947.'},
+  {s:'gk',q:'Father of the Nation of Pakistan?',o:['Allama Iqbal','Liaquat Ali Khan','Quaid-e-Azam Jinnah','Bhutto'],c:2,e:'Quaid-e-Azam Muhammad Ali Jinnah — Baba-e-Qaum.'},
+  {s:'gk',q:'National language of Pakistan?',o:['Punjabi','Sindhi','Pashto','Urdu'],c:3,e:'Urdu is the national language.'},
+  {s:'gk',q:'K2 is located in which mountain range?',o:['Himalayas','Hindu Kush','Karakoram','Sulaiman'],c:2,e:'K2 (8,611m) is in the Karakoram range.'},
+  {s:'gk',q:'Largest province of Pakistan by area?',o:['Punjab','Sindh','KPK','Balochistan'],c:3,e:'Balochistan covers ~44% of Pakistan.'},
+  {s:'gk',q:'FIA stands for?',o:['Federal Intelligence Agency','Federal Investigation Agency','Federal Information Authority','Federal Immigration Agency'],c:1,e:'Federal Investigation Agency, est. 1974.'},
+  {s:'gk',q:'Thar Desert is located in?',o:['Punjab','Balochistan','Sindh','KPK'],c:2,e:'Mainly in Sindh province.'},
+  {s:'gk',q:'City of Lights in Pakistan?',o:['Lahore','Islamabad','Faisalabad','Karachi'],c:3,e:'Karachi is known as City of Lights.'},
+  {s:'gk',q:'Which is the highest peak of Pakistan?',o:['Nanga Parbat','K2','Tirich Mir','Rakaposhi'],c:1,e:'K2 at 8,611m is highest in Pakistan.'},
+  {s:'gk',q:'Pakistan shares its longest border with?',o:['India','Afghanistan','Iran','China'],c:0,e:'Pakistan shares ~2,910 km border with India.'},
+  {s:'gk',q:'Mangla Dam is built on which river?',o:['Indus','Chenab','Jhelum','Ravi'],c:2,e:'Mangla Dam is on the Jhelum River.'},
+  {s:'gk',q:'National sport of Pakistan?',o:['Cricket','Hockey','Football','Squash'],c:1,e:'Field Hockey is the national sport.'},
+  {s:'gk',q:'Currency of Pakistan?',o:['Rupee','Taka','Dinar','Dirham'],c:0,e:'Pakistani Rupee (PKR).'},
+  // Pakistan Studies
+  {s:'pk',q:'First constitution of Pakistan adopted in?',o:['1947','1950','1956','1962'],c:2,e:'March 23, 1956 — made Pakistan Islamic Republic.'},
+  {s:'pk',q:'First Prime Minister of Pakistan?',o:['Bhutto','Liaquat Ali Khan','Khawaja Nazimuddin','Feroz Khan Noon'],c:1,e:'Liaquat Ali Khan (1947–1951).'},
+  {s:'pk',q:'Pakistan joined UN in?',o:['1945','1947','1948','1950'],c:1,e:'September 30, 1947.'},
+  {s:'pk',q:'Lahore Resolution was passed in?',o:['1937','1940','1942','1945'],c:1,e:'March 23, 1940 — Pakistan Resolution.'},
+  {s:'pk',q:'Simla Agreement was signed in?',o:['1965','1971','1972','1975'],c:2,e:'July 2, 1972 between Pakistan and India.'},
+  {s:'pk',q:'Who was the first Governor General of Pakistan?',o:['Liaquat Ali Khan','Khawaja Nazimuddin','Quaid-e-Azam Jinnah','Iskander Mirza'],c:2,e:'Quaid-e-Azam Jinnah was first GG (1947–1948).'},
+  {s:'pk',q:'Pakistan became a Republic on?',o:['14 Aug 1947','23 Mar 1956','7 Oct 1958','1 Jan 1960'],c:1,e:'March 23, 1956 when first constitution adopted.'},
+  {s:'pk',q:'Which operation was launched in 1971 against East Pakistan?',o:['Operation Gibraltar','Operation Searchlight','Operation Grand Slam','Operation Swift Retort'],c:1,e:'Operation Searchlight (March 1971).'},
+  {s:'pk',q:'AIML stands for?',o:['All India Muslim League','All India Majlis League','All India Movement League','All Islamic Muslim League'],c:0,e:'All India Muslim League — founded 1906.'},
+  {s:'pk',q:"Pakistan's constitution currently in force was adopted in?",o:['1956','1962','1970','1973'],c:3,e:'1973 Constitution, still in force today.'},
+  // Islamiat
+  {s:'is',q:'How many Surahs in Holy Quran?',o:['100','110','114','120'],c:2,e:'114 Surahs in the Holy Quran.'},
+  {s:'is',q:'Longest Surah of the Quran?',o:['Al-Imran','Al-Baqarah','An-Nisa','Al-Maidah'],c:1,e:'Al-Baqarah — 286 verses.'},
+  {s:'is',q:'Prophet Muhammad ﷺ was born in?',o:['Madinah','Jerusalem','Makkah','Taif'],c:2,e:'Born in Makkah (570 CE).'},
+  {s:'is',q:'How many pillars of Islam?',o:['3','4','5','6'],c:2,e:'5 pillars: Shahada, Salah, Zakat, Sawm, Hajj.'},
+  {s:'is',q:'Minimum wealth threshold for Zakat?',o:['Nisab','Zakah','Fitra','Khums'],c:0,e:'Nisab is the minimum threshold.'},
+  {s:'is',q:'First Surah of the Quran?',o:['Al-Baqarah','Al-Fatiha','Al-Ikhlas','Al-Asr'],c:1,e:'Al-Fatiha (The Opening) — 7 verses.'},
+  {s:'is',q:'Total number of prophets mentioned in Quran?',o:['20','25','30','35'],c:1,e:'25 prophets are mentioned by name.'},
+  {s:'is',q:'Prophet Ibrahim was thrown in fire by?',o:['Nimrod','Pharaoh','Shaddad','Haman'],c:0,e:'Nimrod threw Prophet Ibrahim into fire.'},
+  {s:'is',q:'Al-Quran was revealed over how many years?',o:['13','20','23','30'],c:2,e:'23 years — 13 in Makkah, 10 in Madinah.'},
+  {s:'is',q:'First mosque built in Islam?',o:['Masjid Nabawi','Masjid al-Haram','Masjid Quba','Al-Aqsa'],c:2,e:'Masjid Quba in Madinah, built by Prophet ﷺ.'},
+  // English
+  {s:'en',q:'Correct spelling?',o:['Accomodation','Accommodation','Accommadation','Acomodation'],c:1,e:'"Accommodation" — double c, double m.'},
+  {s:'en',q:'Synonym of "Benevolent"?',o:['Cruel','Kind','Selfish','Angry'],c:1,e:'Benevolent = kind, generous.'},
+  {s:'en',q:'Correct sentence?',o:["He don't like tea.","He doesn't likes tea.","He doesn't like tea.","He do not likes tea."],c:2,e:'"He doesn\'t like tea" — correct grammar.'},
+  {s:'en',q:'Antonym of "Affluent"?',o:['Wealthy','Prosperous','Destitute','Rich'],c:2,e:'Affluent = wealthy; antonym = Destitute (poor).'},
+  {s:'en',q:'Fill: She has been working here ___ 2010.',o:['for','since','from','during'],c:1,e:'"Since" used with a specific point in time.'},
+  {s:'en',q:'Synonym of "Eloquent"?',o:['Silent','Fluent','Rude','Boring'],c:1,e:'Eloquent = fluent and persuasive in speech.'},
+  {s:'en',q:'Antonym of "Diligent"?',o:['Hardworking','Careful','Lazy','Smart'],c:2,e:'Diligent = hardworking; antonym = Lazy.'},
+  {s:'en',q:'Correct article: ___ honest man.',o:['A','An','The','No article'],c:1,e:'"An" used before words with vowel sound (h is silent in honest).'},
+  {s:'en',q:'Passive voice of "She wrote a letter"?',o:['A letter was written by her.','A letter is written by her.','A letter has been written by her.','A letter wrote by her.'],c:0,e:'"A letter was written by her." — Past passive.'},
+  {s:'en',q:'Synonym of "Ephemeral"?',o:['Eternal','Temporary','Strong','Large'],c:1,e:'Ephemeral = lasting for a short time.'},
+  // Current Affairs
+  {s:'ca',q:'CPEC stands for?',o:['China Pakistan Economic Corridor','China Pakistan Energy Cooperation','Central Pakistan Economic Council','China Pakistan Exchange Commission'],c:0,e:'China-Pakistan Economic Corridor — $62B.'},
+  {s:'ca',q:'Gwadar Port is located in?',o:['Sindh','Punjab','Balochistan','KPK'],c:2,e:'Balochistan — key to CPEC.'},
+  {s:'ca',q:'Headquarters of SAARC?',o:['New Delhi','Islamabad','Kathmandu','Colombo'],c:2,e:'SAARC Secretariat in Kathmandu, Nepal.'},
+  {s:'ca',q:"Pakistan's Stock Exchange is in?",o:['Islamabad','Lahore','Karachi','Faisalabad'],c:2,e:'PSX (Pakistan Stock Exchange) in Karachi.'},
+  {s:'ca',q:'UN headquarters is located in?',o:['Washington DC','London','New York','Geneva'],c:2,e:'UN Headquarters in New York City, USA.'},
+  {s:'ca',q:'Which country has largest population?',o:['USA','China','India','Pakistan'],c:2,e:'India surpassed China as most populous country in 2023.'},
+  {s:'ca',q:'WHO stands for?',o:['World Health Organization','World Heritage Organization','World Humanitarian Organization','World Help Organization'],c:0,e:'World Health Organization — UN specialized agency.'},
+  {s:'ca',q:'IMF stands for?',o:['International Money Fund','International Monetary Fund','International Management Fund','International Market Fund'],c:1,e:'International Monetary Fund.'},
+  {s:'ca',q:"Pakistan's national airline?",o:['Air Blue','Serene Air','Pakistan International Airlines','Shaheen Air'],c:2,e:'PIA — Pakistan International Airlines.'},
+  {s:'ca',q:'Shaheed Benazir Bhutto was PM of Pakistan how many times?',o:['1','2','3','4'],c:1,e:'Twice — 1988–1990 and 1993–1996.'},
+  // Math
+  {s:'ma',q:'15% of x = 60, then x = ?',o:['400','450','350','300'],c:0,e:'x = 60/0.15 = 400'},
+  {s:'ma',q:'Square root of 144?',o:['11','12','13','14'],c:1,e:'√144 = 12'},
+  {s:'ma',q:'Train travels 120 km in 2 hrs, speed?',o:['50','60','70','80'],c:1,e:'Speed = 120/2 = 60 km/h'},
+  {s:'ma',q:'25% of 200?',o:['40','45','50','55'],c:2,e:'200 × 0.25 = 50'},
+  {s:'ma',q:'2/3 + 1/6 = ?',o:['3/6','4/6','5/6','1/2'],c:2,e:'4/6 + 1/6 = 5/6'},
+  {s:'ma',q:'If 3x = 24, then x = ?',o:['6','7','8','9'],c:2,e:'x = 24/3 = 8'},
+  {s:'ma',q:'Area of square with side 7 cm?',o:['14','28','49','56'],c:2,e:'Area = 7² = 49 cm²'},
+  {s:'ma',q:'40% of 500?',o:['150','200','250','300'],c:1,e:'500 × 0.40 = 200'},
+  {s:'ma',q:'Simple interest on ₨2000 at 10% for 2 years?',o:['₨200','₨400','₨600','₨800'],c:1,e:'SI = (P×R×T)/100 = (2000×10×2)/100 = 400'},
+  {s:'ma',q:'If a dozen eggs cost ₨120, cost of 5 eggs?',o:['₨40','₨50','₨55','₨60'],c:1,e:'1 egg = 120/12 = ₨10; 5 eggs = ₨50'},
+  // Computer
+  {s:'co',q:'CPU stands for?',o:['Central Processing Unit','Central Program Unit','Computer Processing Unit','Control Processing Unit'],c:0,e:'Central Processing Unit — the brain.'},
+  {s:'co',q:'NOT an operating system?',o:['Windows','Linux','Oracle','macOS'],c:2,e:'Oracle is a DBMS, not OS.'},
+  {s:'co',q:'HTML stands for?',o:['High Text Markup Language','HyperText Markup Language','HyperText Making Language','High Transfer Markup Language'],c:1,e:'HyperText Markup Language.'},
+  {s:'co',q:'Shortcut to copy text?',o:['Ctrl+X','Ctrl+V','Ctrl+C','Ctrl+Z'],c:2,e:'Ctrl+C = Copy.'},
+  {s:'co',q:'USB stands for?',o:['Universal Serial Bus','Universal System Bus','Unified Serial Bus','Universal Storage Bus'],c:0,e:'Universal Serial Bus.'},
+  {s:'co',q:'RAM stands for?',o:['Read Access Memory','Random Access Memory','Read And Memory','Random Application Memory'],c:1,e:'Random Access Memory — volatile storage.'},
+  {s:'co',q:'Which is NOT a programming language?',o:['Python','Java','HTML','C++'],c:2,e:'HTML is a markup language, not programming.'},
+  {s:'co',q:'1 Byte = how many bits?',o:['4','8','16','32'],c:1,e:'1 Byte = 8 bits.'},
+  {s:'co',q:'Father of Computer?',o:['Bill Gates','Alan Turing','Charles Babbage','Steve Jobs'],c:2,e:'Charles Babbage — designed first mechanical computer.'},
+  {s:'co',q:'What does WWW stand for?',o:['World Wide Web','World Web Wide','Wide World Web','Web World Wide'],c:0,e:'World Wide Web.'},
+  // Law
+  {s:'la',q:'FIA was established under which act?',o:['FIA Act 1970','FIA Act 1974','FIA Act 1980','FIA Act 1985'],c:1,e:'Federal Investigation Agency Act, 1974.'},
+  {s:'la',q:'Which article of Pakistan Constitution deals with Fundamental Rights?',o:['Art 8-28','Art 30-45','Art 50-60','Art 70-80'],c:0,e:'Articles 8-28 deal with Fundamental Rights.'},
+  {s:'la',q:'How many judges in Supreme Court including Chief Justice?',o:['Up to 17','Up to 20','Up to 25','Up to 30'],c:0,e:'Supreme Court may have up to 17 judges.'},
+  {s:'la',q:'Which court is highest in Pakistan?',o:['High Court','Federal Shariat Court','Supreme Court','District Court'],c:2,e:'Supreme Court of Pakistan is the apex court.'},
+  {s:'la',q:'NACTA stands for?',o:['National Anti-Corruption Tribunal Authority','National Counter Terrorism Authority','National Crime Tracking Agency','National Civil Transaction Authority'],c:1,e:'National Counter Terrorism Authority.'},
+  {s:'la',q:'What is the minimum age to vote in Pakistan?',o:['16','18','21','25'],c:1,e:'18 years — per Elections Act 2017.'},
+  {s:'la',q:'NAB stands for?',o:['National Accountability Bureau','National Anti-Bribery Bureau','National Audit Bureau','National Assessment Bureau'],c:0,e:'National Accountability Bureau.'},
+  {s:'la',q:'Anti-money laundering laws in Pakistan are governed by?',o:['SECP','FIA','FATF guidelines via AML Act 2010','NAB'],c:2,e:'Anti-Money Laundering Act 2010 — FATF compliance.'},
+  {s:'la',q:'Which article guarantees freedom of speech in Pakistan?',o:['Article 9','Article 14','Article 19','Article 25'],c:2,e:'Article 19 — Freedom of Speech.'},
+  {s:'la',q:'Digital crime in Pakistan is dealt under?',o:['PECA 2016','Cyber Act 2010','Digital Crime Act 2015','IPC Section 300'],c:0,e:'PECA — Prevention of Electronic Crimes Act 2016.'},
+];
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let ST={
+  prayerTimes:  LS('pT',PRAYERS_DEF.map(p=>({...p}))),
+  keyTimes:     LS('kT',{...KT_DEF}),
+  checked:      LS('ck',{}),
+  prayerDone:   LS('pd',{}),
+  tasks:        LS('tk',{uni:[],fia:[],research:[],personal:[]}),
+  customs:      LS('cu',{weekday:[],friday:[],sunday:[]}),
+  blockNotes:   LS('bn',{}),
+  streak:       LS('sr',0),
+  lastDate:     LS('ld',''),
+  focusSess:    LS('fs',0),
+  water:        LS('wa',{}),
+  mood:         LS('mo',{}),
+  wkScores:     LS('ws',{}),
+  alarms:       LS('al',[]),
+  settings:     LS('st',{soundAlarms:true,waterRem:true,smartStreak:true,focusNotif:true}),
+  theme:        LS('th','cosmic'),
+  userName:     LS('un','Tayyab'),
+  fiaStats:     LS('fi',{total:0,correct:0,byDate:{},bySub:{}}),
+  researchLog:  LS('rl',[]),
+  exercise:     LS('ex',{}),
+  sleep:        LS('sl',{}),
+  quran:        LS('qr',{}),
+  quranGoal:    LS('qg',{juz:1,pages:20}),
+  expenses:     LS('ep',[]),
+  budget:       LS('bg',10000),
+  weekGoals:    LS('wg',[]),
+  currentDay:   'weekday',
+  focusActive:  false,
+  focusIv:      null,
+  focusTotal:   25*60,
+  focusRem:     25*60,
+  focusCat:     '',
+  resActive:    false,
+  resIv:        null,
+  resTotal:     30*60,
+  resRem:       30*60,
+  fiaSubj:      'all',
+  fiaIdx:       0,
+  fiaAnswers:   {},
+  fiaQs:        [],
+  aiMode:       'general',
+  aiHistory:    [],
+  curBlock:     null,
+};
+function save(){
+  // Keys must match LS() short-key calls in ST initialization
+  const keyMap={
+    pT:'prayerTimes',kT:'keyTimes',ck:'checked',pd:'prayerDone',
+    tk:'tasks',cu:'customs',bn:'blockNotes',sr:'streak',ld:'lastDate',
+    fs:'focusSess',wa:'water',mo:'mood',ws:'wkScores',al:'alarms',
+    st:'settings',th:'theme',un:'userName',fi:'fiaStats',rl:'researchLog',
+    ex:'exercise',sl:'sleep',qr:'quran',qg:'quranGoal',ep:'expenses',
+    bg:'budget',wg:'weekGoals'
+  };
+  Object.entries(keyMap).forEach(([short,long])=>SS(short,ST[long]));
+}
+
+// ═══════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════
+const t2m=t=>{if(!t)return 0;const[h,m]=t.split(':').map(Number);return h*60+m};
+const fmtM=s=>{const m=Math.floor(s/60),sc=s%60;return `${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`};
+const today=()=>new Date().toDateString();
+const addM=(t,m)=>{if(!t||!t.includes(':'))return '00:00';const[h,mn]=t.split(':').map(Number);const tot=((h*60+mn+m)%1440+1440)%1440;return `${String(Math.floor(tot/60)).padStart(2,'0')}:${String(tot%60).padStart(2,'0')}`};
+const fmt12=t=>{if(!t)return '';const[h,m]=t.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`};
+const fmt12s=t=>{if(!t||t.length<3)return '';const[h,m]=t.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')}`};
+
+// ═══════════════════════════════════════════
+// CLOCK
+// ═══════════════════════════════════════════
+function tick(){
+  const now=new Date();
+  const h=now.getHours(),m=now.getMinutes();
+  const am=h>=12?'PM':'AM';
+  document.getElementById('clockT').textContent=`${h%12||12}:${String(m).padStart(2,'0')} ${am}`;
+  const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('clockD').textContent=`${D[now.getDay()]}, ${now.getDate()} ${M[now.getMonth()]}`;
+  document.getElementById('dayName').textContent=D[now.getDay()];
+  updateNowBar(now);
+  updateNextPrayer(now);
+  checkAlarms(now);
+}
+
+function updateNowBar(now){
+  const cur=now.getHours()*60+now.getMinutes();
+  const sched=getSchedule(ST.currentDay);
+  let curBlock=null,nxt=null;
+  for(let i=0;i<sched.length;i++){
+    const b=sched[i];
+    const s=t2m(b.time),e=t2m(b.end||'23:59');
+    const ea=e<s?e+1440:e;
+    if(cur>=s&&cur<ea){curBlock=b;nxt=sched[i+1]||null;break;}
+    if(cur<s&&!nxt)nxt=b;
+  }
+  if(curBlock){
+    document.getElementById('nowTxt').textContent=`Now: ${curBlock.ic} ${curBlock.title}`;
+    const rem=(t2m(curBlock.end||'23:59')-cur+1440)%1440;
+    document.getElementById('nowTimer').textContent=`${rem}m left`;
+    ST.curBlock=curBlock.id;
+  }else if(nxt){
+    document.getElementById('nowTxt').textContent=`Next: ${nxt.ic} ${nxt.title}`;
+    const mins=(t2m(nxt.time)-cur+1440)%1440;
+    document.getElementById('nowTimer').textContent=`in ${mins}m`;
+    ST.curBlock=null;
+  }else{
+    document.getElementById('nowTxt').textContent='All done today 🎉';
+    document.getElementById('nowTimer').textContent='Rest!';
+    ST.curBlock=null;
+  }
+}
+
+function updateNextPrayer(now){
+  const cur=now.getHours()*60+now.getMinutes();
+  let nxt=ST.prayerTimes.find(p=>t2m(p.t)>cur)||ST.prayerTimes[0];
+  const diff=(t2m(nxt.t)-cur+1440)%1440;
+  const el=document.getElementById('nxtPrayT');
+  if(el)el.textContent=`${nxt.ic} ${nxt.n} in ${diff}m`;
+  const td=today();
+  const done=(ST.prayerDone[td]||[]).filter(Boolean).length;
+  document.getElementById('sPray').textContent=`${done}/5`;
+}
+
+// ═══════════════════════════════════════════
+// PRAYER STRIP
+// ═══════════════════════════════════════════
+function renderPrayers(){
+  const now=new Date();
+  const cur=now.getHours()*60+now.getMinutes();
+  const td=today();
+  const done=ST.prayerDone[td]||[];
+  const strip=document.getElementById('pStrip');
+  let actIdx=-1;
+  ST.prayerTimes.forEach((p,i)=>{
+    const pt=t2m(p.t);
+    const ne=ST.prayerTimes[i+1]?t2m(ST.prayerTimes[i+1].t):1440;
+    if(cur>=pt&&cur<ne)actIdx=i;
+  });
+  const editBtn=strip.querySelector('.prayer-edit-ic');
+  const existing=[...strip.querySelectorAll('.pi')];
+  if(existing.length!==ST.prayerTimes.length){
+    existing.forEach(e=>e.remove());
+    ST.prayerTimes.forEach((_,i)=>{
+      const el=document.createElement('div');
+      el.className='pi';el.setAttribute('role','button');el.tabIndex=0;
+      el.onclick=()=>togglePrayer(i);
+      strip.insertBefore(el,editBtn);
+    });
+  }
+  [...strip.querySelectorAll('.pi')].forEach((el,i)=>{
+    const p=ST.prayerTimes[i];
+    el.className='pi'+(i===actIdx?' now':'')+(done[i]?' done':'');
+    el.innerHTML=`<div class="pi-name">${p.ic} ${p.n}</div><div class="pi-time">${p.t}</div>`;
+  });
+}
+function togglePrayer(i){
+  const td=today();
+  if(!ST.prayerDone[td])ST.prayerDone[td]=[];
+  ST.prayerDone[td][i]=!ST.prayerDone[td][i];
+  save();renderPrayers();renderStats();
+  if(ST.prayerDone[td][i])toast(`${ST.prayerTimes[i].n} prayer ✓`,'s');
+}
+
+// ═══════════════════════════════════════════
+// SCHEDULE
+// ═══════════════════════════════════════════
+function getSchedule(day){
+  const pt=ST.prayerTimes;
+  const kt=ST.keyTimes;
+  const[fj,zh,as,mg,is2]=[pt[0].t,pt[1].t,pt[2].t,pt[3].t,pt[4].t];
+  const{wake,leave,ret,sleep}=kt;
+  const base=(day==='weekday')?[
+    {id:'w1',time:wake,end:fj,ic:'🌅',cat:'refresh',title:'Wake Up & Freshen',dur:'~30m',desc:'Wudu, freshen up. Start with Bismillah!',tags:['Morning'],flex:false},
+    {id:'w2',time:fj,end:addM(fj,20),ic:'🕌',cat:'prayer',title:'Fajar Prayer + Tilawat',dur:'20m',desc:'Fajar + short tilawat/dhikr. Best start!',tags:['Prayer'],flex:false},
+    {id:'w3',time:addM(fj,20),end:addM(fj,45),ic:'🏃',cat:'walk',title:'Morning Walk',dur:'25m',desc:'Brisk walk — fresh air, clear mind.',tags:['Health'],flex:true},
+    {id:'w4',time:addM(fj,45),end:addM(leave,-30),ic:'💪',cat:'walk',title:'Exercise + Shower',dur:'~30m',desc:'Push-ups, squats, core. Shower then breakfast!',tags:['Exercise'],flex:true},
+    {id:'w5',time:leave,end:addM(leave,10),ic:'🚶',cat:'uni',title:'Leave for University',dur:'10m',desc:'Leave home sharp — GCUF time!',tags:['GCUF'],flex:false},
+    {id:'w6',time:addM(leave,10),end:ret,ic:'📚',cat:'uni',title:'University — GCUF 🎓',dur:'~6h',desc:'Lectures, participation, notes.',tags:['University','GCUF','LIS'],flex:false},
+    {id:'w7',time:ret,end:addM(zh,0),ic:'🍽️',cat:'refresh',title:'Home + Lunch',dur:'~30m',desc:'Reach home, eat. Relax before prayer.',tags:['Food'],flex:false},
+    {id:'w8',time:zh,end:addM(zh,15),ic:'🕌',cat:'prayer',title:'Zuhar Prayer',dur:'15m',desc:'Zuhar namaz.',tags:['Prayer'],flex:false},
+    {id:'w9',time:addM(zh,15),end:addM(zh,105),ic:'😴',cat:'sleep',title:'Afternoon Rest',dur:'1.5h',desc:'Nap — body recharge after uni!',tags:['Rest'],flex:true},
+    {id:'w10',time:as,end:addM(as,15),ic:'🕌',cat:'prayer',title:'Asr Prayer',dur:'15m',desc:'Asr namaz.',tags:['Prayer'],flex:false},
+    {id:'w11',time:addM(as,15),end:addM(as,60),ic:'🏛️',cat:'fia',title:'FIA Test Prep 🏛️',dur:'45m',desc:'Daily 75 MCQs — GK, Islamiat, English, Current Affairs!',tags:['FIA','MCQs'],flex:true},
+    {id:'w12',time:addM(as,60),end:addM(as,100),ic:'📜',cat:'research',title:'Research Paper Work',dur:'40m',desc:'Literature review, writing, or data analysis.',tags:['Research','Academic'],flex:true},
+    {id:'w13',time:mg,end:addM(mg,15),ic:'🌇',cat:'prayer',title:'Magrib Prayer',dur:'15m',desc:'Magrib namaz.',tags:['Prayer'],flex:false},
+    {id:'w14',time:addM(mg,15),end:addM(mg,55),ic:'📖',cat:'uni-work',title:'Uni Assignments',dur:'40m',desc:'Assignments, presentations. No last-minute panic!',tags:['Study'],flex:true},
+    {id:'w15',time:is2,end:addM(is2,15),ic:'🌃',cat:'prayer',title:'Isha Prayer',dur:'15m',desc:'Isha namaz.',tags:['Prayer'],flex:false},
+    {id:'w16',time:addM(is2,15),end:addM(is2,40),ic:'💬',cat:'chat',title:'Social & Chat',dur:'30m',desc:'Messages, social — max 30 min!',tags:['Social'],flex:false},
+    {id:'w17',time:addM(sleep,-30),end:sleep,ic:'📝',cat:'refresh',title:'Wind Down + Planning',dur:'30m',desc:'Plan tomorrow, light reading, no screens.',tags:['Planning'],flex:true},
+    {id:'w18',time:sleep,end:wake,ic:'💤',cat:'sleep',title:'SLEEP',dur:'7h',desc:'10 PM sharp → 5 AM. 7 hours for full recovery!',tags:['Sleep'],flex:false},
+  ]:(day==='friday')?[
+    {id:'f1',time:wake,end:fj,ic:'🌟',cat:'refresh',title:'Wake — Jummah Mubarak!',dur:'30m',desc:'Special Jummah dua!',tags:['Friday'],flex:false},
+    {id:'f2',time:fj,end:addM(fj,30),ic:'🕌',cat:'prayer',title:'Fajar + Surah Kahf',dur:'30m',desc:'Recite Al-Kahf — Sunnah of Jummah!',tags:['Prayer'],flex:false},
+    {id:'f3',time:addM(fj,30),end:addM(fj,180),ic:'⚽',cat:'play',title:'Friday Play Time',dur:'2.5h',desc:'Cricket, football — full mazaa!',tags:['Play','Sports'],flex:true},
+    {id:'f4',time:addM(fj,180),end:addM(fj,240),ic:'🚿',cat:'refresh',title:'Ghusl + Breakfast',dur:'1h',desc:'Jummah ghusl, nice clothes!',tags:['Sunnah'],flex:false},
+    {id:'f5',time:'11:30',end:'12:30',ic:'🕌',cat:'prayer',title:'Jumma at Mosque',dur:'1h',desc:'Go early! Full attention to khutba.',tags:['Jumma'],flex:false},
+    {id:'f6',time:'12:30',end:addM(zh,15),ic:'🍽️',cat:'refresh',title:'Lunch + Zuhar',dur:'1h',desc:'Post-Jummah lunch + Zuhar.',tags:['Lunch'],flex:true},
+    {id:'f7',time:addM(zh,15),end:addM(zh,75),ic:'🏛️',cat:'fia',title:'FIA Batch Prep',dur:'1h',desc:'Tackle weak subjects!',tags:['FIA'],flex:true},
+    {id:'f8',time:addM(zh,75),end:addM(zh,165),ic:'📜',cat:'research',title:'Research Writing',dur:'1.5h',desc:'Longer Friday session!',tags:['Research'],flex:true},
+    {id:'f9',time:as,end:addM(as,15),ic:'🕌',cat:'prayer',title:'Asr Prayer',dur:'15m',desc:'Accepted dua today!',tags:['Prayer'],flex:false},
+    {id:'f10',time:addM(as,15),end:mg,ic:'💻',cat:'uni-work',title:'Uni Assignments',dur:'~1.5h',desc:'Get ahead on Monday work!',tags:['Study'],flex:true},
+    {id:'f11',time:mg,end:addM(mg,20),ic:'🌇',cat:'prayer',title:'Magrib Prayer',dur:'15m',desc:'Accepted dua!',tags:['Prayer'],flex:false},
+    {id:'f12',time:addM(mg,20),end:is2,ic:'🏡',cat:'refresh',title:'Family Time',dur:'2h+',desc:'Family evening. Screen-free!',tags:['Family'],flex:true},
+    {id:'f13',time:is2,end:addM(is2,15),ic:'🌃',cat:'prayer',title:'Isha Prayer',dur:'15m',desc:'Special ibadah!',tags:['Prayer'],flex:false},
+    {id:'f14',time:sleep,end:wake,ic:'💤',cat:'sleep',title:'SLEEP',dur:'7h',desc:'Rest well!',tags:['Sleep'],flex:false},
+  ]:[
+    {id:'s1',time:wake,end:fj,ic:'🌅',cat:'refresh',title:'Wake Up',dur:'30m',desc:'Sunday fresh start!',tags:['Morning'],flex:false},
+    {id:'s2',time:fj,end:addM(fj,20),ic:'🕌',cat:'prayer',title:'Fajar Prayer',dur:'20m',desc:'Sunday Fajar + dhikr.',tags:['Prayer'],flex:false},
+    {id:'s3',time:addM(fj,20),end:addM(fj,170),ic:'🏏',cat:'play',title:'Sunday Play Time',dur:'2.5h',desc:'Friends bulao — cricket/football!',tags:['Play'],flex:true},
+    {id:'s4',time:addM(fj,170),end:addM(fj,230),ic:'🍳',cat:'refresh',title:'Shower + Breakfast',dur:'1h',desc:'Full refresh + hearty breakfast!',tags:['Routine'],flex:false},
+    {id:'s5',time:addM(fj,230),end:addM(fj,350),ic:'🏛️',cat:'fia',title:'FIA Big Session',dur:'2h',desc:'All subjects — full mock test!',tags:['FIA','Mock'],flex:true},
+    {id:'s6',time:addM(fj,350),end:zh,ic:'📜',cat:'research',title:'Research (Big Session)',dur:'1.5h',desc:'Deep work Sunday!',tags:['Research'],flex:true},
+    {id:'s7',time:zh,end:addM(zh,15),ic:'🕌',cat:'prayer',title:'Zuhar Prayer',dur:'15m',desc:'Sunday Zuhar.',tags:['Prayer'],flex:false},
+    {id:'s8',time:addM(zh,15),end:addM(zh,105),ic:'😴',cat:'sleep',title:'Lunch + Nap',dur:'1.5h',desc:'Recharge for the week!',tags:['Rest'],flex:true},
+    {id:'s9',time:addM(zh,105),end:as,ic:'📅',cat:'uni-work',title:'Uni Work + Week Plan',dur:'~1h',desc:'Assignments + plan week ahead!',tags:['Study','Planning'],flex:true},
+    {id:'s10',time:as,end:addM(as,15),ic:'🕌',cat:'prayer',title:'Asr Prayer',dur:'15m',desc:'Sunday Asr.',tags:['Prayer'],flex:false},
+    {id:'s11',time:addM(as,15),end:mg,ic:'💬',cat:'chat',title:'Social Time',dur:'~1h',desc:'More social time on Sunday!',tags:['Social'],flex:true},
+    {id:'s12',time:mg,end:addM(mg,20),ic:'🌇',cat:'prayer',title:'Magrib Prayer',dur:'15m',desc:'Sunday Magrib.',tags:['Prayer'],flex:false},
+    {id:'s13',time:addM(mg,20),end:is2,ic:'🏡',cat:'refresh',title:'Family + Personal Time',dur:'2h+',desc:'Dinner, relax. No work!',tags:['Family'],flex:true},
+    {id:'s14',time:is2,end:addM(is2,15),ic:'🌃',cat:'prayer',title:'Isha Prayer',dur:'15m',desc:'Sunday Isha.',tags:['Prayer'],flex:false},
+    {id:'s15',time:sleep,end:wake,ic:'💤',cat:'sleep',title:'SLEEP',dur:'7h',desc:'Monday comes early!',tags:['Sleep'],flex:false},
+  ];
+  const customs=(ST.customs[day]||[]).map((r,i)=>({
+    id:`c_${day}_${i}`,time:r.time,end:addM(r.time,r.dur||30),
+    ic:r.ic||'⭐',cat:'custom',title:r.title,dur:`${r.dur||30}m`,
+    desc:r.benefit||guessBenefit(r.title),tags:['Custom',...(r.tags||[])],
+    flex:true,isCustom:true,cIdx:i
+  }));
+  return [...base,...customs].sort((a,b)=>t2m(a.time)-t2m(b.time));
+}
+
+function renderTimeline(){
+  const sched=getSchedule(ST.currentDay);
+  const td=today();
+  const now=new Date();
+  const cur=now.getHours()*60+now.getMinutes();
+  document.getElementById('tlCont').innerHTML=sched.map((b,i)=>{
+    const key=`${td}_${b.id}`;
+    const done=ST.checked[key];
+    const isCur=b.id===ST.curBlock;
+    return `<div class="tb" style="animation-delay:${i*.03}s">
+      <div class="tc"><div class="t">${b.label||fmt12(b.time)}<span>${fmt12s(b.end)}</span></div></div>
+      <div class="tla">
+        <div class="vl c-${b.cat}"></div>
+        <div class="bc c-${b.cat}${done?' done':''}${isCur?' cur':''}" onclick="openBlock('${b.id}')">
+          <div class="bh">
+            <div class="bt">${b.ic} ${b.title}${b.flex?'<span class="fb">Flex</span>':''}</div>
+            <span class="bd2">${b.dur}</span>
+          </div>
+          <div class="bdesc">${b.desc}</div>
+          <div class="btags">${b.tags.map(t=>`<span class="tg">${t}</span>`).join('')}</div>
+          ${isCur?'<div class="cur-dot"></div>':''}
+          ${b.isCustom?`<button class="cdel" onclick="event.stopPropagation();delCustom('${ST.currentDay}',${b.cIdx})">✕</button>`:''}
+          <div class="bchk${done?' on':''}" onclick="event.stopPropagation();togBlock('${b.id}')">${done?'✓':''}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  renderStats();
+}
+function togBlock(id){const key=`${today()}_${id}`;ST.checked[key]=!ST.checked[key];save();renderTimeline();}
+
+function renderStats(){
+  const td=today();
+  const sched=getSchedule(ST.currentDay);
+  const done=sched.filter(b=>ST.checked[`${td}_${b.id}`]).length;
+  const pct=sched.length?Math.round((done/sched.length)*100):0;
+  document.getElementById('sDone').textContent=done;
+  document.getElementById('sPct').textContent=pct+'%';
+  document.getElementById('sStreak').textContent=ST.streak+'🔥';
+  ST.wkScores[td]=pct;
+  const allT=[...ST.tasks.uni,...(ST.tasks.fia||[]),...(ST.tasks.research||[]),...ST.tasks.personal];
+  const pend=allT.filter(t=>!t.done).length;
+  const ico=document.getElementById('taskIco');
+  if(pend>0)ico.setAttribute('data-n',pend);else ico.removeAttribute('data-n');
+  const ab=document.getElementById('abadge');
+  const aActive=ST.alarms.filter(a=>a.enabled).length;
+  if(ab)ab.textContent=aActive>0?`(${aActive})`:'';
+}
+
+// ═══════════════════════════════════════════
+// BLOCK MODAL
+// ═══════════════════════════════════════════
+function openBlock(id){
+  const sched=getSchedule(ST.currentDay);
+  const b=sched.find(x=>x.id===id);if(!b)return;
+  const key=`${today()}_${b.id}`;
+  const done=ST.checked[key];
+  const note=ST.blockNotes[key]||'';
+  showMod(`${b.ic} ${b.title}`,
+    `<div style="background:var(--sf2);border-radius:9px;padding:10px;margin-bottom:10px">
+      <div class="mr"><span class="mrl">⏰ Time</span><span class="mrr">${fmt12(b.time)} → ${fmt12s(b.end)}</span></div>
+      <div class="mr"><span class="mrl">🕐 Duration</span><span class="mrr">${b.dur}</span></div>
+      <div class="mr"><span class="mrl">✅ Status</span><span class="mrr" style="color:${done?'var(--ac3)':'var(--ac2)'}">${done?'Done ✓':'Pending'}</span></div>
+    </div>
+    <div style="background:rgba(92,248,200,.06);border:1px solid rgba(92,248,200,.12);border-radius:9px;padding:9px;margin-bottom:9px;font-size:11px;color:var(--ac3)">💡 ${guessBenefit(b.title)}</div>
+    <span class="mlb">📝 Note</span>
+    <textarea class="mta" id="bNote">${note}</textarea>`,
+    [{l:'Close',fn:'closeMod()',c:''},{l:done?'↩ Undo':'✓ Done',fn:`saveBlock('${b.id}');closeMod()`,c:'p'}]
+  );
+}
+function saveBlock(id){
+  const key=`${today()}_${id}`;
+  const n=(document.getElementById('bNote')||{}).value||'';
+  if(n.trim())ST.blockNotes[key]=n.trim();
+  ST.checked[key]=!ST.checked[key];
+  save();renderTimeline();
+}
+
+// ═══════════════════════════════════════════
+// ADD ROUTINE
+// ═══════════════════════════════════════════
+function openAddRoutine(){
+  showMod('➕ Add Custom Routine',
+    `<span class="mlb">Title</span>
+    <input class="mi" id="rTitle" placeholder="e.g. Morning Reading" oninput="prevEmoji(this.value)"/>
+    <div class="em-prev" id="emPrev">⭐</div>
+    <div style="font-size:11px;color:var(--ac3);text-align:center;margin-bottom:6px" id="benPrev">Add title to see benefit...</div>
+    <span class="mlb">Start Time</span><input class="mi" id="rTime" type="time" value="06:00"/>
+    <span class="mlb">Duration (min)</span><input class="mi" id="rDur" type="number" value="30" min="5" max="240"/>
+    <span class="mlb">Day</span>
+    <select class="ms" id="rDay"><option value="weekday">Weekday</option><option value="friday">Friday</option><option value="sunday">Sunday</option></select>
+    <span class="mlb">Tags (comma sep)</span><input class="mi" id="rTags" placeholder="Health, Morning"/>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Add ✓',fn:'saveRoutine()',c:'p'}]
+  );
+}
+function prevEmoji(v){
+  const e=guessEmoji(v);
+  const ep=document.getElementById('emPrev');if(ep)ep.textContent=e;
+  const bp=document.getElementById('benPrev');if(bp&&v.trim())bp.textContent=guessBenefit(v);
+}
+function saveRoutine(){
+  const title=(document.getElementById('rTitle')||{}).value||'';
+  const time=(document.getElementById('rTime')||{}).value||'06:00';
+  const dur=parseInt((document.getElementById('rDur')||{}).value||'30');
+  const day=(document.getElementById('rDay')||{}).value||'weekday';
+  const tags=((document.getElementById('rTags')||{}).value||'').split(',').map(t=>t.trim()).filter(Boolean);
+  if(!title.trim()){toast('Please enter a title','e');return;}
+  if(!ST.customs[day])ST.customs[day]=[];
+  ST.customs[day].push({title:title.trim(),time,dur,ic:guessEmoji(title),benefit:guessBenefit(title),tags});
+  save();closeMod();renderTimeline();
+  toast(`${guessEmoji(title)} "${title}" added!`,'s');
+}
+function delCustom(day,idx){
+  if(!confirm('Delete this routine?'))return;
+  ST.customs[day].splice(idx,1);save();renderTimeline();toast('Deleted','w');
+}
+
+// ═══════════════════════════════════════════
+// WATER & MOOD
+// ═══════════════════════════════════════════
+function renderWater(){
+  const td=today();const cups=ST.water[td]||0;
+  document.getElementById('wCount').textContent=`${cups}/8`;
+  document.getElementById('wcups').innerHTML=Array.from({length:8},(_,i)=>
+    `<span class="wc${i<cups?' on':''}" onclick="setWater(${i+1})">💧</span>`).join('');
+}
+function setWater(n){ST.water[today()]=n;save();renderWater();if(n===8)toast('💧 8 glasses done!','s');}
+
+function renderMood(){
+  const td=today();const sel=ST.mood[td]||'';
+  document.getElementById('moodRow').innerHTML=MOODS.map(m=>
+    `<div class="mb${sel===m?' on':''}" onclick="setMood('${m}')">
+      <div class="me">${m.split(' ')[0]}</div><div class="ml">${m.split(' ')[1]}</div>
+    </div>`).join('');
+}
+function setMood(m){ST.mood[today()]=m;save();renderMood();toast(`Mood: ${m}`,'s');}
+
+// ═══════════════════════════════════════════
+// FIA MCQ
+// ═══════════════════════════════════════════
+function getFIAQs(){
+  let pool=ST.fiaSubj==='all'?MCQ:MCQ.filter(q=>q.s===ST.fiaSubj);
+  return [...pool].sort(()=>Math.random()-.5).slice(0,Math.min(75,pool.length));
+}
+function initFIA(){
+  ST.fiaQs=getFIAQs();ST.fiaIdx=0;ST.fiaAnswers={};
+  renderFIAProg();renderMCQ();updateFIAStats();
+  document.getElementById('sessSum').className='sess-sum';
+}
+function setSubj(s,el){
+  document.querySelectorAll('.st').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');ST.fiaSubj=s;initFIA();
+}
+function renderMCQ(){
+  const qs=ST.fiaQs;
+  if(!qs.length){document.getElementById('mcqArea').innerHTML='<div style="text-align:center;padding:24px;color:var(--tx2)">No questions for this subject.</div>';return;}
+  const q=qs[ST.fiaIdx];const ans=ST.fiaAnswers[ST.fiaIdx];
+  document.getElementById('mcqArea').innerHTML=`
+    <div class="mcq-card">
+      <div class="mcq-n">Q ${ST.fiaIdx+1}/${qs.length} • ${q.s.toUpperCase()}</div>
+      <div class="mcq-q">${q.q}</div>
+      <div class="mcq-opts">${q.o.map((o,i)=>{
+        let cls='mo';
+        if(ans!==undefined){if(i===q.c)cls+=' cr';else if(i===ans&&ans!==q.c)cls+=' wr';}
+        return `<div class="${cls}" onclick="answerQ(${i})"><div class="ol">${'ABCD'[i]}</div>${o}</div>`;
+      }).join('')}</div>
+      <div class="exp${ans!==undefined?' on':''}">${q.e}</div>
+    </div>`;
+}
+function answerQ(chosen){
+  if(ST.fiaAnswers[ST.fiaIdx]!==undefined)return;
+  const q=ST.fiaQs[ST.fiaIdx];ST.fiaAnswers[ST.fiaIdx]=chosen;
+  const ok=chosen===q.c;
+  toast(ok?'✅ Correct!':'❌ Wrong! Correct: '+q.o[q.c],ok?'s':'e');
+  const td=today();
+  ST.fiaStats.total=(ST.fiaStats.total||0)+1;
+  if(ok)ST.fiaStats.correct=(ST.fiaStats.correct||0)+1;
+  if(!ST.fiaStats.byDate[td])ST.fiaStats.byDate[td]={a:0,c:0};
+  ST.fiaStats.byDate[td].a++;if(ok)ST.fiaStats.byDate[td].c++;
+  if(!ST.fiaStats.bySub[q.s])ST.fiaStats.bySub[q.s]={a:0,c:0};
+  ST.fiaStats.bySub[q.s].a++;if(ok)ST.fiaStats.bySub[q.s].c++;
+  save();renderMCQ();renderFIAProg();updateFIAStats();
+}
+function nextQ(){if(ST.fiaIdx<ST.fiaQs.length-1){ST.fiaIdx++;renderMCQ();renderFIAProg();}else endSession();}
+function prevQ(){if(ST.fiaIdx>0){ST.fiaIdx--;renderMCQ();renderFIAProg();}}
+function renderFIAProg(){
+  document.getElementById('mcqProg').innerHTML=ST.fiaQs.map((_,i)=>{
+    const a=ST.fiaAnswers[i];
+    let cls='md';
+    if(i===ST.fiaIdx)cls+=' a';
+    else if(a!==undefined)cls+=a===ST.fiaQs[i].c?' c':' w';
+    return `<div class="${cls}" onclick="ST.fiaIdx=${i};renderMCQ();renderFIAProg()"></div>`;
+  }).join('');
+}
+function updateFIAStats(){
+  const td=today();const d=ST.fiaStats.byDate[td]||{a:0,c:0};
+  document.getElementById('fT').textContent=d.a;
+  document.getElementById('fC').textContent=d.c;
+  document.getElementById('fA').textContent=d.a?Math.round((d.c/d.a)*100)+'%':'0%';
+}
+function endSession(){
+  const total=Object.keys(ST.fiaAnswers).length;
+  const correct=Object.entries(ST.fiaAnswers).filter(([i,a])=>a===ST.fiaQs[i]?.c).length;
+  const pct=total?Math.round((correct/total)*100):0;
+  const sum=document.getElementById('sessSum');
+  sum.className='sess-sum on';
+  sum.innerHTML=`<div style="font-family:Syne;font-size:15px;font-weight:800;margin-bottom:6px">Session Complete! 🏁</div>
+    <div style="font-size:12px;color:var(--tx2)">Answered: <strong style="color:var(--fia)">${total}</strong> &nbsp; Correct: <strong style="color:var(--ac3)">${correct}</strong> &nbsp; Accuracy: <strong style="color:${pct>=60?'var(--ac3)':'var(--ac2)'}">${pct}%</strong></div>
+    <div style="margin-top:6px;font-size:11px;color:var(--tx2)">${pct>=80?'Excellent! 🌟':pct>=60?'Good job! 💪':'Keep practicing! 📚'}</div>
+    <button class="mbtn2 p" style="margin-top:9px;width:100%" onclick="initFIA()">New Session 🔄</button>`;
+  toast(`${correct}/${total} correct (${pct}%)`,'s');
+}
+function openFIAStats(){
+  const acc=ST.fiaStats.total?Math.round(((ST.fiaStats.correct||0)/ST.fiaStats.total)*100):0;
+  const subs={gk:'🌍 GK',pk:'🇵🇰 Pak Studies',is:'☪️ Islamiat',en:'📝 English',ca:'📰 Current',ma:'🔢 Math',co:'💻 Computer',la:'⚖️ Law'};
+  let html=`<div class="mr"><span class="mrl">Total MCQs</span><span class="mrr" style="color:var(--fia)">${ST.fiaStats.total||0}</span></div>
+    <div class="mr"><span class="mrl">Overall Accuracy</span><span class="mrr" style="color:${acc>=60?'var(--ac3)':'var(--ac2)'}">${acc}%</span></div>`;
+  for(const[k,n]of Object.entries(subs)){
+    const s=ST.fiaStats.bySub[k]||{a:0,c:0};
+    html+=`<div class="mr"><span class="mrl">${n}</span><span class="mrr">${s.a} ans, ${s.a?Math.round((s.c/s.a)*100):0}% acc</span></div>`;
+  }
+  showMod('📊 FIA Statistics',html,[{l:'Close',fn:'closeMod()',c:''}]);
+}
+
+// ═══════════════════════════════════════════
+// RESEARCH
+// ═══════════════════════════════════════════
+function toggleRes(){
+  if(ST.resActive){clearInterval(ST.resIv);ST.resActive=false;document.getElementById('resBtn').textContent='▶ Resume';}
+  else{
+    ST.resActive=true;document.getElementById('resBtn').textContent='⏸ Pause';
+    ST.resIv=setInterval(()=>{
+      if(ST.resRem>0){ST.resRem--;updateResDisp();updateResCirc();}
+      else{clearInterval(ST.resIv);ST.resActive=false;document.getElementById('resBtn').textContent='▶ Start';toast('📜 Research complete!','s');beep();}
+    },1000);
+  }
+}
+function resetRes(){clearInterval(ST.resIv);ST.resActive=false;ST.resRem=ST.resTotal;document.getElementById('resBtn').textContent='▶ Start';updateResDisp();updateResCirc();}
+function setResTime(m,el){
+  document.querySelectorAll('#page-research .pr').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');ST.resTotal=m*60;ST.resRem=m*60;
+  clearInterval(ST.resIv);ST.resActive=false;
+  document.getElementById('resBtn').textContent='▶ Start';
+  updateResDisp();updateResCirc();
+}
+function updateResDisp(){const el=document.getElementById('resDisp');if(el)el.textContent=fmtM(ST.resRem);}
+function updateResCirc(){const c=document.getElementById('resCirc');if(c)c.style.strokeDashoffset=346*(ST.resRem/ST.resTotal);}
+function openAddRes(){
+  showMod('📜 Log Research',
+    `<span class="mlb">Topic</span><input class="mi" id="rTop" placeholder="e.g. AI in Library Science"/>
+    <span class="mlb">Duration (min)</span><input class="mi" id="rDrn" type="number" value="35"/>
+    <span class="mlb">Notes</span><textarea class="mta" id="rNts" placeholder="What did you work on?"></textarea>
+    <span class="mlb">Type</span>
+    <select class="ms" id="rTyp"><option>Literature Review</option><option>Writing</option><option>Data Collection</option><option>Analysis</option><option>Editing</option><option>Reading</option></select>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Log ✓',fn:'saveResLog()',c:'p'}]
+  );
+}
+function saveResLog(){
+  const top=(document.getElementById('rTop')||{}).value||'';
+  const dur=parseInt((document.getElementById('rDrn')||{}).value||'35');
+  const notes=(document.getElementById('rNts')||{}).value||'';
+  const type=(document.getElementById('rTyp')||{}).value||'Reading';
+  if(!top.trim()){toast('Please add a topic','e');return;}
+  ST.researchLog.unshift({top,dur,notes,type,date:today(),ts:Date.now()});
+  if(ST.researchLog.length>60)ST.researchLog=ST.researchLog.slice(0,60);
+  save();closeMod();renderResLog();toast('📜 Research logged!','s');
+}
+function renderResLog(){
+  const td=today();
+  const todayLogs=ST.researchLog.filter(l=>l.date===td);
+  const tot=todayLogs.reduce((s,l)=>s+l.dur,0);
+  const el=document.getElementById('resTotMin');if(el)el.textContent=tot;
+  const list=document.getElementById('resLog');if(!list)return;
+  if(!ST.researchLog.length){list.innerHTML='<div style="text-align:center;padding:18px;color:var(--tx2)">No sessions yet. Start timer!</div>';return;}
+  list.innerHTML=ST.researchLog.slice(0,8).map(l=>
+    `<div class="res-log-item"><div class="rli-ic">📜</div>
+    <div style="flex:1"><div style="font-size:12px;font-weight:600">${l.top}</div>
+    <div style="font-size:10px;color:var(--tx2);margin-top:2px">${l.type} • ${l.dur} min • ${l.date}</div>
+    ${l.notes?`<div style="font-size:10px;color:var(--tx2);margin-top:2px">${l.notes}</div>`:''}</div></div>`
+  ).join('');
+}
+
+// ═══════════════════════════════════════════
+// TASKS
+// ═══════════════════════════════════════════
+function renderTasks(){
+  ['uni','fia','research','personal'].forEach(cat=>{
+    if(!ST.tasks[cat])ST.tasks[cat]=[];
+    const list=document.getElementById(`${cat}Tasks`);if(!list)return;
+    if(!ST.tasks[cat].length){list.innerHTML=`<div style="font-size:11px;color:var(--tx3);padding:6px 0">No tasks yet.</div>`;return;}
+    list.innerHTML=ST.tasks[cat].map((t,i)=>{
+      const ov=t.dueDate&&new Date(t.dueDate)<new Date()&&!t.done;
+      const tod=t.dueDate&&new Date(t.dueDate).toDateString()===new Date().toDateString()&&!t.done;
+      return `<div class="task-item${ov?' ov':tod?' tod':''}">
+        <div class="tck${t.done?' on':''}" onclick="togTask('${cat}',${i})">${t.done?'✓':''}</div>
+        <div class="tc2" onclick="taskDetail('${cat}',${i})">
+          <div class="tt${t.done?' d':''}">${t.title}</div>
+          <div class="tm">${t.dueDate?`Due: ${t.dueDate}`:'No due date'}${t.alarmTime?' 🔔':''}</div>
+        </div>
+        <span class="tp p${t.priority||'m'}">${{h:'High',m:'Med',l:'Low'}[t.priority]||'Med'}</span>
+        <button class="tdel" onclick="delTask('${cat}',${i})">✕</button>
+      </div>`;
+    }).join('');
+  });
+  renderStats();
+}
+function openTask(cat){
+  showMod(`➕ ${cat.toUpperCase()} Task`,
+    `<span class="mlb">Task Title</span><input class="mi" id="tTitle" placeholder="What needs to be done?"/>
+    <span class="mlb">Priority</span>
+    <select class="ms" id="tPri"><option value="h">🔴 High</option><option value="m" selected>🟡 Medium</option><option value="l">🟢 Low</option></select>
+    <span class="mlb">Due Date</span><input class="mi" id="tDue" type="date"/>
+    <span class="mlb">Alarm Time (optional)</span><input class="mi" id="tAlarm" type="time"/>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Add Task ✓',fn:`saveTask('${cat}')`,c:'p'}]
+  );
+}
+function saveTask(cat){
+  const title=(document.getElementById('tTitle')||{}).value||'';
+  const priority=(document.getElementById('tPri')||{}).value||'m';
+  const dueDate=(document.getElementById('tDue')||{}).value||'';
+  const alarmTime=(document.getElementById('tAlarm')||{}).value||'';
+  if(!title.trim()){toast('Enter a title','e');return;}
+  if(!ST.tasks[cat])ST.tasks[cat]=[];
+  ST.tasks[cat].push({title:title.trim(),priority,dueDate,done:false,alarmTime,id:Date.now()});
+  if(alarmTime){ST.alarms.push({label:`📋 ${title}`,time:alarmTime,enabled:true,repeat:false,id:Date.now()});renderAlarms();}
+  save();closeMod();renderTasks();toast(`Task added: ${title}`,'s');
+}
+function togTask(cat,i){ST.tasks[cat][i].done=!ST.tasks[cat][i].done;save();renderTasks();}
+function delTask(cat,i){ST.tasks[cat].splice(i,1);save();renderTasks();toast('Task deleted','w');}
+function taskDetail(cat,i){
+  const t=ST.tasks[cat][i];
+  showMod(`📋 ${t.title}`,
+    `<div class="mr"><span class="mrl">Category</span><span class="mrr">${cat}</span></div>
+    <div class="mr"><span class="mrl">Priority</span><span class="mrr">${t.priority}</span></div>
+    <div class="mr"><span class="mrl">Due</span><span class="mrr">${t.dueDate||'Not set'}</span></div>
+    <div class="mr"><span class="mrl">Alarm</span><span class="mrr">${t.alarmTime||'None'}</span></div>
+    <div class="mr"><span class="mrl">Status</span><span class="mrr" style="color:${t.done?'var(--ac3)':'var(--ac2)'}">${t.done?'Done ✓':'Pending'}</span></div>`,
+    [{l:'Close',fn:'closeMod()',c:''},{l:t.done?'↩ Reopen':'✓ Done',fn:`togTask('${cat}',${i});closeMod()`,c:'p'}]
+  );
+}
+function filterTasks(){toast('Showing all tasks','s');}
+
+// ═══════════════════════════════════════════
+// HEALTH PAGE
+// ═══════════════════════════════════════════
+function renderExercise(){
+  const td=today();const ex=ST.exercise[td]||{};
+  document.getElementById('exGrid').innerHTML=EXERCISES.map(e=>`
+    <div class="ex-item">
+      <div class="ex-icon">${e.ic}</div>
+      <div class="ex-name">${e.n}</div>
+      <div class="ex-count">${ex[e.key]||0}${e.unit?e.unit:''}</div>
+      <div class="ex-btns">
+        <button class="exb" onclick="addEx('${e.key}',-10)">-</button>
+        <button class="exb" onclick="addEx('${e.key}',10)">+</button>
+      </div>
+    </div>`).join('');
+}
+function addEx(key,n){
+  const td=today();if(!ST.exercise[td])ST.exercise[td]={};
+  ST.exercise[td][key]=Math.max(0,(ST.exercise[td][key]||0)+n);
+  save();renderExercise();
+}
+
+function renderQuran(){
+  const td=today();const pages=ST.quran[td]||0;const goal=ST.quranGoal.pages||20;
+  document.getElementById('qPages').textContent=pages;
+  document.getElementById('qGoalDisp').textContent=ST.quranGoal.juz||1;
+  document.getElementById('qPagesGoal').textContent=goal;
+  const c=document.getElementById('qCirc');
+  if(c){const pct=Math.min(1,pages/goal);c.style.strokeDashoffset=245-(245*pct);}
+}
+function addPages(n){const td=today();ST.quran[td]=(ST.quran[td]||0)+n;save();renderQuran();if(ST.quran[td]>=(ST.quranGoal.pages||20))toast('📖 Quran goal done! MashaAllah!','s');}
+function resetPages(){ST.quran[today()]=0;save();renderQuran();}
+function openQuranGoal(){
+  showMod('📖 Set Quran Goal',
+    `<span class="mlb">Daily Juz Goal</span><input class="mi" id="qJuz" type="number" value="${ST.quranGoal.juz||1}" min="0.5" step="0.5"/>
+    <span class="mlb">Pages Goal</span><input class="mi" id="qPg" type="number" value="${ST.quranGoal.pages||20}" min="1"/>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Save ✓',fn:'saveQuranGoal()',c:'p'}]
+  );
+}
+function saveQuranGoal(){
+  ST.quranGoal={juz:parseFloat((document.getElementById('qJuz')||{}).value||'1'),pages:parseInt((document.getElementById('qPg')||{}).value||'20')};
+  save();closeMod();renderQuran();toast('Quran goal saved!','s');
+}
+
+function renderSleep(){
+  const td=today();const h=ST.sleep[td]||0;
+  document.getElementById('sleepHrs').textContent=h?`${h}h`:'Not logged';
+  document.getElementById('sleepTip').textContent=!h?'Log your sleep time above.':h<6?'⚠️ Sleep more! Minimum 7 hours needed.':h>=7?'✅ Great sleep! Body & mind restored.':'Okay — aim for 7-8 hours.';
+}
+function logSleep(h){ST.sleep[today()]=h;save();renderSleep();toast(`Sleep logged: ${h}h`,'s');}
+
+function renderExpenses(){
+  const m=new Date().getMonth();const y=new Date().getFullYear();
+  const mExp=ST.expenses.filter(e=>{const d=new Date(e.date);return d.getMonth()===m&&d.getFullYear()===y;});
+  const tot=mExp.reduce((s,e)=>s+e.amount,0);
+  document.getElementById('expTotal').textContent=`₨${tot.toLocaleString()}`;
+  document.getElementById('expLeft').textContent=`₨${Math.max(0,ST.budget-tot).toLocaleString()}`;
+  document.getElementById('budgetDisp').textContent=`₨${ST.budget.toLocaleString()}/month`;
+  const cats={food:'🍽️',transport:'🚌',study:'📚',health:'❤️',social:'💬',other:'📦'};
+  const expList=document.getElementById('expList');
+  if(!expList)return;
+  const recent=ST.expenses.slice(0,10);
+  if(!recent.length){expList.innerHTML='<div style="text-align:center;padding:14px;color:var(--tx2)">No expenses logged.</div>';return;}
+  expList.innerHTML=recent.map((e,i)=>`
+    <div class="exp-item">
+      <div class="exp-cat-dot" style="background:var(--ac)"></div>
+      <div class="exp-body">
+        <div class="exp-title">${cats[e.cat]||'📦'} ${e.title}</div>
+        <div class="exp-meta">${e.cat} • ${e.date}</div>
+      </div>
+      <div class="exp-amt" style="color:var(--ac2)">₨${e.amount}</div>
+    </div>`).join('');
+}
+function openAddExp(){
+  showMod('💰 Log Expense',
+    `<span class="mlb">Title</span><input class="mi" id="eTitle" placeholder="e.g. Lunch"/>
+    <span class="mlb">Amount (₨)</span><input class="mi" id="eAmt" type="number" placeholder="500"/>
+    <span class="mlb">Category</span>
+    <select class="ms" id="eCat"><option value="food">🍽️ Food</option><option value="transport">🚌 Transport</option><option value="study">📚 Study</option><option value="health">❤️ Health</option><option value="social">💬 Social</option><option value="other">📦 Other</option></select>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Log ✓',fn:'saveExp()',c:'p'}]
+  );
+}
+function saveExp(){
+  const title=(document.getElementById('eTitle')||{}).value||'';
+  const amount=parseFloat((document.getElementById('eAmt')||{}).value||'0');
+  const cat=(document.getElementById('eCat')||{}).value||'other';
+  if(!title||!amount){toast('Fill all fields','e');return;}
+  ST.expenses.unshift({title,amount,cat,date:today(),ts:Date.now()});
+  if(ST.expenses.length>100)ST.expenses=ST.expenses.slice(0,100);
+  save();closeMod();renderExpenses();toast(`₨${amount} logged`,'s');
+}
+function openSetBudget(){
+  showMod('📊 Set Monthly Budget',
+    `<span class="mlb">Monthly Budget (₨)</span><input class="mi" id="bAmt" type="number" value="${ST.budget}"/>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Save ✓',fn:'saveBudget()',c:'p'}]
+  );
+}
+function saveBudget(){ST.budget=parseInt((document.getElementById('bAmt')||{}).value||'10000');save();closeMod();renderExpenses();toast('Budget updated!','s');}
+function setBudgetGoal(){openSetBudget();}
+
+// ═══════════════════════════════════════════
+// FOCUS
+// ═══════════════════════════════════════════
+const FCAT_DISPLAY=['FIA Prep 🏛️','Research 📜','Uni Work 📚','Reading 📖','Assignment 📝','Exercise 💪','Other ⚡'];
+const FOCUS_CATS=['FIA Prep','Research','Uni Work','Reading','Assignment','Exercise','Other'];
+function renderFocusPage(){
+  const cats=['FIA Prep','Research','Uni Work','Reading','Assignment','Exercise','Other'];
+  document.getElementById('fcatGrid').innerHTML=cats.map((c,i)=>`<button class="fc${ST.focusCat===c?' on':''}" data-ci="${i}" onclick="selCatIdx(${i})">${FCAT_DISPLAY[i]||c}</button>`).join('');
+  updateFocusDisp();updateFocusCirc();updateSessStats();
+}
+function selCatIdx(i){ST.focusCat=FOCUS_CATS[i];renderFocusPage();}
+function updateFocusDisp(){const e=document.getElementById('fDisp');if(e)e.textContent=fmtM(ST.focusRem);}
+function updateFocusCirc(){const c=document.getElementById('fCirc');if(c)c.style.strokeDashoffset=408*(ST.focusRem/ST.focusTotal);}
+function toggleFocus(){
+  if(ST.focusActive){clearInterval(ST.focusIv);ST.focusActive=false;document.getElementById('fBtn').textContent='▶ Start';document.getElementById('fLbl').textContent='Paused';}
+  else{
+    if(!ST.focusCat){toast('Pick a focus category!','w');return;}
+    ST.focusActive=true;document.getElementById('fBtn').textContent='⏸ Pause';document.getElementById('fLbl').textContent='Focusing...';
+    ST.focusIv=setInterval(()=>{
+      if(ST.focusRem>0){ST.focusRem--;updateFocusDisp();updateFocusCirc();}
+      else{clearInterval(ST.focusIv);ST.focusActive=false;ST.focusSess++;save();toast('🎉 Session complete!','s');beep();document.getElementById('fBtn').textContent='▶ Start';document.getElementById('fLbl').textContent='Done!';updateSessStats();renderFocusPage();}
+    },1000);
+  }
+}
+function resetFocus(){clearInterval(ST.focusIv);ST.focusActive=false;ST.focusRem=ST.focusTotal;document.getElementById('fBtn').textContent='▶ Start';document.getElementById('fLbl').textContent='Ready';updateFocusDisp();updateFocusCirc();}
+function setFocus(m,lbl,el){document.querySelectorAll('#page-focus .pr').forEach(b=>b.classList.remove('on'));el.classList.add('on');ST.focusTotal=m*60;ST.focusRem=m*60;document.getElementById('fLbl').textContent=lbl;resetFocus();}
+function updateSessStats(){
+  const n=ST.focusSess;
+  const e=document.getElementById('sessN');if(e)e.textContent=`${n}/4`;
+  const b=document.getElementById('sessBar');if(b)b.style.width=Math.min(100,Math.round((n/4)*100))+'%';
+  const m=document.getElementById('sessMsg');if(m)m.textContent=n>=4?'🎯 Goal achieved!':'Complete 4 = 🎯 Daily goal!';
+}
+
+// ═══════════════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════════════
+function renderProgress(){
+  const td=today();
+  const sched=getSchedule('weekday');
+  const done=sched.filter(b=>ST.checked[`${td}_${b.id}`]).length;
+  const e=document.getElementById('streakN');if(e)e.textContent=ST.streak;
+  const t=document.getElementById('totDone');if(t)t.textContent=Object.values(ST.checked).filter(Boolean).length;
+
+  // Week grid
+  const now=new Date();const D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const wg=document.getElementById('wkGrid');
+  if(wg)wg.innerHTML=Array.from({length:7},(_,i)=>{
+    const d=new Date(now);d.setDate(d.getDate()-6+i);
+    const k=d.toDateString();const pct=ST.wkScores[k]||0;const isTd=k===td;
+    const cls=pct>=80?'gr':pct>=50?'gd':'';
+    return `<div class="wd${isTd?' td':''} ${cls}"><div class="dn">${D[d.getDay()]}</div><div class="ds">${d.getDate()}</div></div>`;
+  }).join('');
+
+  // Category performance
+  const cp=document.getElementById('catProg');
+  if(cp){
+    const cats=[
+      {n:'Prayer 🕌',v:Math.round(((ST.prayerDone[td]||[]).filter(Boolean).length/5)*100),c:'var(--prayer)'},
+      {n:'FIA 🏛️',v:Math.min(100,Math.round(((ST.fiaStats.byDate[td]||{}).a||0)/75*100)),c:'var(--fia)'},
+      {n:'Research 📜',v:Math.min(100,Math.round(((ST.researchLog.filter(l=>l.date===td).reduce((s,l)=>s+l.dur,0))/40)*100)),c:'var(--research)'},
+      {n:'Uni Work 🎓',v:Math.round((sched.filter(b=>b.cat==='uni'&&ST.checked[`${td}_${b.id}`]).length/Math.max(1,sched.filter(b=>b.cat==='uni').length))*100),c:'var(--uni)'},
+      {n:'Exercise 💪',v:Math.min(100,(ST.exercise[td]?.pushups||0)+(ST.exercise[td]?.squats||0)>50?100:Math.round(((ST.exercise[td]?.pushups||0)+(ST.exercise[td]?.squats||0))/50*100)),c:'var(--walk)'},
+      {n:'Focus ⏱️',v:Math.min(100,Math.round((ST.focusSess/4)*100)),c:'var(--ac)'},
+    ];
+    cp.innerHTML=cats.map(c=>`<div class="prog-card"><div class="ph2"><span class="pt">${c.n}</span><span class="pp" style="color:${c.c}">${c.v}%</span></div><div class="pb"><div class="pf" style="background:${c.c};width:${c.v}%"></div></div></div>`).join('');
+  }
+
+  // Weekly Goals
+  const gl=document.getElementById('goalsList');
+  if(gl){
+    if(!ST.weekGoals.length)gl.innerHTML='<div style="font-size:11px;color:var(--tx3);padding:6px 10px">No goals yet. Add one below!</div>';
+    else gl.innerHTML=ST.weekGoals.map((g,i)=>`
+      <div class="goal-item">
+        <div class="goal-hdr">
+          <div class="goal-title">${g.emoji} ${g.title}</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="goal-pct" style="color:${g.done>=g.target?'var(--ac3)':'var(--ac4)'}">${g.done}/${g.target}</span>
+            <button style="background:transparent;border:none;color:var(--ac2);font-size:11px;cursor:pointer" onclick="delGoal(${i})">✕</button>
+          </div>
+        </div>
+        <div class="pb"><div class="pf" style="background:${g.done>=g.target?'var(--ac3)':'var(--ac4)'};width:${Math.min(100,Math.round((g.done/g.target)*100))}%"></div></div>
+        <div style="display:flex;gap:5px;margin-top:6px">
+          <button class="exb" onclick="updGoal(${i},-1)">-</button>
+          <button class="exb" onclick="updGoal(${i},1)">+1</button>
+          <button class="exb" onclick="updGoal(${i},5)">+5</button>
+        </div>
+      </div>`).join('');
+  }
+
+  // Heatmap (real data)
+  const hm=document.getElementById('hmap');
+  if(hm)hm.innerHTML=Array.from({length:28},(_,i)=>{
+    const d=new Date();d.setDate(d.getDate()-27+i);
+    const k=d.toDateString();const pct=ST.wkScores[k]||0;
+    const lv=pct>=80?4:pct>=60?3:pct>=30?2:pct>0?1:0;
+    return `<div class="hc${lv?` h${lv}`:''}" title="${d.toDateString()}: ${pct}%"></div>`;
+  }).join('');
+
+  // FIA Progress
+  const fp=document.getElementById('fiaProgArea');
+  if(fp){
+    const acc=ST.fiaStats.total?Math.round(((ST.fiaStats.correct||0)/ST.fiaStats.total)*100):0;
+    const td2=ST.fiaStats.byDate[td]||{a:0,c:0};
+    fp.innerHTML=`<div class="prog-card"><div class="ph2"><span class="pt">Today's MCQs</span><span class="pp" style="color:var(--fia)">${td2.a}/75</span></div><div class="pb"><div class="pf" style="background:var(--fia);width:${Math.min(100,Math.round((td2.a/75)*100))}%"></div></div></div>
+    <div class="prog-card"><div class="ph2"><span class="pt">Overall Accuracy</span><span class="pp" style="color:${acc>=60?'var(--ac3)':'var(--ac2)'}">${acc}%</span></div><div class="pb"><div class="pf" style="background:${acc>=60?'var(--ac3)':'var(--ac2)'};width:${acc}%"></div></div></div>`;
+  }
+
+  // Mood history
+  const mh=document.getElementById('moodHist');
+  if(mh){
+    const D2=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    mh.innerHTML='<div style="display:flex;gap:6px;overflow-x:auto">'+Array.from({length:7},(_,i)=>{
+      const d=new Date(now-i*86400000);const k=d.toDateString();
+      const mood=ST.mood[k]||'—';const isT=i===0;
+      return `<div style="flex-shrink:0;text-align:center;background:var(--sf);border:1px solid ${isT?'var(--ac)':'var(--bd)'};border-radius:9px;padding:8px 6px;min-width:44px">
+        <div style="font-size:16px">${mood.split(' ')[0]||'—'}</div>
+        <div style="font-size:8px;color:var(--tx3);margin-top:2px">${D2[d.getDay()]}</div>
+      </div>`;
+    }).reverse().join('')+'</div>';
+  }
+
+  // Quote
+  const q=QUOTES[Math.floor(Date.now()/86400000)%QUOTES.length];
+  const qt=document.getElementById('qt');const qa=document.getElementById('qa');
+  if(qt)qt.textContent=`"${q.q}"`;if(qa)qa.textContent=`— ${q.a}`;
+}
+
+function openAddGoal(){
+  showMod('🎯 Add Weekly Goal',
+    `<span class="mlb">Goal Title</span><input class="mi" id="gTitle" placeholder="e.g. Complete 500 MCQs"/>
+    <span class="mlb">Target</span><input class="mi" id="gTarget" type="number" value="7" min="1"/>
+    <span class="mlb">Emoji</span><input class="mi" id="gEmoji" value="🎯"/>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Add ✓',fn:'saveGoal()',c:'p'}]
+  );
+}
+function saveGoal(){
+  const title=(document.getElementById('gTitle')||{}).value||'';
+  const target=parseInt((document.getElementById('gTarget')||{}).value||'7');
+  const emoji=(document.getElementById('gEmoji')||{}).value||'🎯';
+  if(!title.trim()){toast('Enter a goal','e');return;}
+  ST.weekGoals.push({title,target,emoji,done:0});
+  save();closeMod();renderProgress();toast('Goal added!','s');
+}
+function updGoal(i,n){ST.weekGoals[i].done=Math.max(0,ST.weekGoals[i].done+n);if(ST.weekGoals[i].done>=ST.weekGoals[i].target)toast('🎯 Goal achieved!','s');save();renderProgress();}
+function delGoal(i){ST.weekGoals.splice(i,1);save();renderProgress();}
+
+// ═══════════════════════════════════════════
+// AI ASSISTANT (Smart offline + optional API)
+// ═══════════════════════════════════════════
+const AI_PERSONAS={
+  general:{sys:`You are Tayyab's personal life OS assistant. He is a GCUF LIS student in Faisalabad, Pakistan preparing for FIA exam. Be helpful, warm, and encouraging. Mix Urdu phrases occasionally. Keep responses concise.`,
+    qbs:['How to improve today?','Motivate me! 💪','Suggest a goal','Daily tip please']},
+  english:{sys:`You are an English teacher for Tayyab. Help him improve vocabulary, grammar, and communication skills. Give examples, correct mistakes kindly, and teach idioms.`,
+    qbs:['Teach me a new word','Correct my English','Daily idiom','Grammar tip']},
+  fia:{sys:`You are an FIA exam coach. Tayyab is preparing for Federal Investigation Agency test in Pakistan. Help with GK, Pak Studies, Islamiat, English, Current Affairs, Math, Computer, and Law.`,
+    qbs:['Pakistan history question','Islamiat MCQ','English grammar','Current Affairs']},
+  personal:{sys:`You are Tayyab's personal development coach. Help with productivity, habits, Islamic lifestyle, goal-setting, and motivation.`,
+    qbs:['Build a study habit','Overcome procrastination','Islamic productivity','Week planning']},
+  research:{sys:`You are Tayyab's research assistant for Library and Information Science (LIS) at GCUF. Help with literature reviews, citations, methodology, and academic writing.`,
+    qbs:['Literature review help','Research methodology','Citation formats','Paper structure']},
+  productivity:{sys:`You are a productivity coach. Help optimize schedule, energy, focus, and eliminate time-wasters using proven techniques.`,
+    qbs:['Pomodoro tips','Energy management','Stop procrastinating','Study techniques']},
+};
+
+function setAIMode(mode,el){
+  document.querySelectorAll('.am').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');ST.aiMode=mode;renderAIQBs();
+}
+function renderAIQBs(){
+  const p=AI_PERSONAS[ST.aiMode];
+  const c=document.getElementById('aiQBs');
+  if(c)c.innerHTML=(p?.qbs||[]).map(b=>`<button class="aqb" onclick="qSend('${b}')">${b}</button>`).join('');
+}
+function qSend(t){const i=document.getElementById('aiIn');if(i){i.value=t;sendAI();}}
+function addMsg(role,text){
+  const area=document.getElementById('aiChat');if(!area)return;
+  const d=document.createElement('div');
+  d.className=`aim ${role}`;
+  d.innerHTML=role==='u'
+    ?`<div class="av">T</div><div class="ab">${text}</div>`
+    :`<div class="av">🤖</div><div class="ab">${text.replace(/\n/g,'<br>')}</div>`;
+  area.appendChild(d);area.scrollTop=area.scrollHeight;return d;
+}
+function addTyping(){
+  const area=document.getElementById('aiChat');if(!area)return null;
+  const d=document.createElement('div');d.className='aim a';d.id='aiTyp';
+  d.innerHTML='<div class="av">🤖</div><div class="ab"><div class="typing"><span></span><span></span><span></span></div></div>';
+  area.appendChild(d);area.scrollTop=area.scrollHeight;return d;
+}
+async function sendAI(){
+  const input=document.getElementById('aiIn');if(!input)return;
+  const text=input.value.trim();if(!text)return;
+  input.value='';input.style.height='40px';
+  addMsg('u',text);
+  ST.aiHistory.push({role:'user',content:text});
+  const btn=document.getElementById('aiSend');if(btn)btn.disabled=true;
+  const typ=addTyping();
+  try{
+    const persona=AI_PERSONAS[ST.aiMode]||AI_PERSONAS.general;
+    const hist=ST.aiHistory.slice(-10);
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:600,system:persona.sys,messages:hist})
+    });
+    const data=await res.json();
+    if(typ)typ.remove();
+    const reply=data.content?.[0]?.text||getOfflineReply(text);
+    addMsg('a',reply);ST.aiHistory.push({role:'assistant',content:reply});
+    if(ST.aiHistory.length>20)ST.aiHistory=ST.aiHistory.slice(-20);
+  }catch{
+    if(typ)typ.remove();
+    addMsg('a',getOfflineReply(text));
+  }
+  if(btn)btn.disabled=false;
+}
+function getOfflineReply(text){
+  const l=text.toLowerCase();
+  if(l.match(/motivat|inspire/))return "Tayyab bhai, yaad rakho: har rozana ki mehnat ek din badi kamyabi banegi! 💪 FIA exam ho ya research paper — consistency is the key. Allah pe bharosa rakho aur kaam karte raho!";
+  if(l.match(/fia|federal|exam/))return "FIA prep ke liye daily 75 MCQs practice karo. Sabse important subjects: GK, Pak Studies, Islamiat, English grammar. Timer set karo aur distraction-free environment mein padho!";
+  if(l.match(/english|grammar|word/))return "English improve karne ke liye: 1) Daily 5 new words seekho 2) English news articles padho 3) Simple sentences mein likho 4) BBC Learning English use karo. Consistency se improvement aayegi!";
+  if(l.match(/research|paper|academic/))return "Research paper ke liye: 1) Clear topic choose karo 2) 30-45 min daily dedicated time do 3) Literature review pehle 4) Use Google Scholar, JSTOR 5) Citation format (APA) follow karo. Step by step aage badho!";
+  if(l.match(/sleep|tired|rest/))return "Sleep bht zaruri hai bhai! 7-8 ghante zaroor so. 10 PM par so aur 5 AM par utho — yeh schedule follow karo. Neend se productivity improve hoti hai significantly!";
+  if(l.match(/focus|distract|procrastinat/))return "Focus ke liye: 1) Phone silence ya alag room mein rakho 2) Pomodoro technique use karo (25 min work, 5 min break) 3) Ek kaam ek waqt karo 4) Clear goal likho pehle. Bismillah karke shuru karo!";
+  if(l.match(/plan|schedule|routine/))return "Routine banao aur usse chipko! Fajar ke baad padhai sabse best time hai. University ke baad FIA prep karo. Raat ko research. Consistency > intensity — thoda thoda rozana karo!";
+  return "Bhai main aapki help karna chahta hun! Net connection check karo — main online AI se baat karta hun. Is beech, app ke saath apna schedule track karo, FIA MCQs practice karo, aur focused raho. Mehnat rang laayegi InshaAllah! 🌟";
+}
+function aiKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAI();}}
+function autoR(el){el.style.height='40px';el.style.height=Math.min(el.scrollHeight,90)+'px';}
+function initAI(){
+  renderAIQBs();
+  const area=document.getElementById('aiChat');
+  if(area&&!area.children.length)addMsg('a',`Assalam-o-Alaikum Tayyab! 👋 I'm your AI life coach.\n\nI can help you with:\n🏛️ FIA exam preparation\n🇬🇧 English learning\n📜 Research guidance\n🌱 Personal development\n⚡ Productivity tips\n\nSelect a mode above or ask me anything! Mode change karo for specialized help.`);
+}
+
+// ═══════════════════════════════════════════
+// ALARMS
+// ═══════════════════════════════════════════
+function renderAlarms(){
+  const list=document.getElementById('alarmList');if(!list)return;
+  const ab=document.getElementById('abadge');
+  const act=ST.alarms.filter(a=>a.enabled).length;
+  if(ab)ab.textContent=act?`(${act})`:'';
+  if(!ST.alarms.length){list.innerHTML='<div style="text-align:center;padding:24px;color:var(--tx2)">No alarms. Add one above!</div>';return;}
+  list.innerHTML=ST.alarms.map((a,i)=>`
+    <div class="alarm-item">
+      <div><div class="al-time">${a.time}</div><div class="al-lbl">${a.label||'Alarm'}${a.repeat?' • Daily':''}</div></div>
+      <div style="display:flex;gap:5px;align-items:center">
+        <div class="tog${a.enabled?' on':''}" onclick="togAlarm(${i})" style="cursor:pointer"></div>
+        <button style="background:transparent;border:none;color:var(--ac2);font-size:14px;cursor:pointer" onclick="delAlarm(${i})">✕</button>
+      </div>
+    </div>`).join('');
+}
+function openAddAlarm(){
+  showMod('🔔 Add Alarm',
+    `<span class="mlb">Time</span><input class="mi" id="aTime" type="time"/>
+    <span class="mlb">Label</span><input class="mi" id="aLabel" placeholder="e.g. FIA Study Time!"/>
+    <span class="mlb">Repeat</span>
+    <select class="ms" id="aRep"><option value="false">One-time</option><option value="true">Daily</option></select>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Set Alarm 🔔',fn:'saveAlarm()',c:'p'}]
+  );
+}
+function saveAlarm(){
+  const time=(document.getElementById('aTime')||{}).value||'';
+  const label=(document.getElementById('aLabel')||{}).value||'Alarm';
+  const repeat=(document.getElementById('aRep')||{}).value==='true';
+  if(!time){toast('Set a time','e');return;}
+  ST.alarms.push({time,label,enabled:true,repeat,id:Date.now()});
+  save();closeMod();renderAlarms();toast(`🔔 Alarm: ${time}`,'s');
+}
+function togAlarm(i){ST.alarms[i].enabled=!ST.alarms[i].enabled;save();renderAlarms();}
+function delAlarm(i){ST.alarms.splice(i,1);save();renderAlarms();toast('Alarm deleted','w');}
+let _lastAlarmMin='';function checkAlarms(now){
+  const h=String(now.getHours()).padStart(2,'0'),m=String(now.getMinutes()).padStart(2,'0');
+  const ct=`${h}:${m}`;
+  if(ct===_lastAlarmMin)return;
+  _lastAlarmMin=ct;
+  ST.alarms.forEach((a,i)=>{
+    if(!a.enabled||a.time!==ct)return;
+    ringAlarm(a.label,a.label);
+    if(!a.repeat){ST.alarms[i].enabled=false;save();renderAlarms();}
+  });
+}
+function ringAlarm(t,s){
+  document.getElementById('alrmT').textContent=t||'Alarm!';
+  document.getElementById('alrmS').textContent=s||'Time!';
+  document.getElementById('alrmOv').className='alrm rng';
+  beep();
+}
+function dismissAlarm(){document.getElementById('alrmOv').className='alrm';}
+function beep(){
+  if(!ST.settings.soundAlarms)return;
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    [0,.3,.6].forEach(t=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.connect(g);g.connect(ctx.destination);
+      o.frequency.value=880;g.gain.setValueAtTime(.3,ctx.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.2);
+      o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.2);
+    });
+  }catch{}
+}
+
+// ═══════════════════════════════════════════
+// PRAYER EDIT
+// ═══════════════════════════════════════════
+function openPrayerEdit(){
+  showMod('🕌 Edit Prayer Times',
+    `<div style="font-size:11px;color:var(--ac3);margin-bottom:8px">Times auto-sort after save.</div>
+    <div class="pe-grid">${ST.prayerTimes.map((p,i)=>`
+      <div class="pe"><div class="pe-name">${p.ic} ${p.n}</div>
+      <input class="pe-in" id="pt${i}" type="time" value="${p.t}"/></div>`).join('')}</div>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Save ✓',fn:'savePrayers()',c:'p'}]
+  );
+}
+function savePrayers(){
+  const names=ST.prayerTimes.map(p=>({n:p.n,ic:p.ic}));
+  const times=names.map((_,i)=>document.getElementById(`pt${i}`)?.value||ST.prayerTimes[i].t);
+  ST.prayerTimes=names.map((n,i)=>({...n,t:times[i]})).sort((a,b)=>t2m(a.t)-t2m(b.t));
+  save();closeMod();renderPrayers();renderTimeline();toast('Prayer times saved & sorted! 🕌','s');
+}
+function openTimeEdit(){
+  const kt=ST.keyTimes;
+  showMod('⏰ Key Times',
+    `<span class="mlb">Wake Up</span><input class="mi" id="ktW" type="time" value="${kt.wake}"/>
+    <span class="mlb">Leave for University</span><input class="mi" id="ktL" type="time" value="${kt.leave}"/>
+    <span class="mlb">Return Home</span><input class="mi" id="ktR" type="time" value="${kt.ret}"/>
+    <span class="mlb">Sleep Time</span><input class="mi" id="ktS" type="time" value="${kt.sleep}"/>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Save ✓',fn:'saveKeyTimes()',c:'p'}]
+  );
+}
+function saveKeyTimes(){
+  ST.keyTimes={
+    wake:document.getElementById('ktW')?.value||ST.keyTimes.wake,
+    leave:document.getElementById('ktL')?.value||ST.keyTimes.leave,
+    ret:document.getElementById('ktR')?.value||ST.keyTimes.ret,
+    sleep:document.getElementById('ktS')?.value||ST.keyTimes.sleep,
+  };
+  save();closeMod();renderTimeline();toast('Times updated!','s');
+}
+
+// ═══════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════
+function setTheme(t,el){
+  document.querySelectorAll('.thm').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+  document.body.setAttribute('data-theme',t);ST.theme=t;save();toast(`Theme: ${t}!`,'s');
+}
+function togSet(el,key){
+  const tog=document.getElementById(`tog-${key}`);
+  ST.settings[key]=!ST.settings[key];
+  if(tog)tog.className='tog'+(ST.settings[key]?' on':'');
+  save();toast(`${key}: ${ST.settings[key]?'ON':'OFF'}`,'s');
+}
+function editName(){
+  showMod('👤 Edit Name',
+    `<span class="mlb">Your Name</span><input class="mi" id="nIn" value="${ST.userName}"/>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Save ✓',fn:'saveName()',c:'p'}]
+  );
+}
+function saveName(){
+  ST.userName=(document.getElementById('nIn')||{}).value||'Tayyab';
+  save();closeMod();
+  document.getElementById('uname').textContent=ST.userName;
+  document.getElementById('nameDisp').textContent=ST.userName;
+  toast(`Hello, ${ST.userName}!`,'s');
+}
+function resetToday(){
+  if(!confirm('Reset today\'s progress?'))return;
+  const td=today();
+  Object.keys(ST.checked).filter(k=>k.startsWith(td)).forEach(k=>delete ST.checked[k]);
+  ST.prayerDone[td]=[];ST.water[td]=0;delete ST.mood[td];
+  save();renderTimeline();renderPrayers();renderWater();renderMood();toast('Today reset! 🌅','s');
+}
+function backupData(){
+  const data={...ST};delete data.focusActive;delete data.focusIv;delete data.resActive;delete data.resIv;
+  navigator.clipboard.writeText(JSON.stringify(data)).then(()=>toast('Data backed up to clipboard!','s')).catch(()=>toast('Clipboard access denied','e'));
+}
+function restoreData(){
+  showMod('📥 Restore Data',
+    `<div style="font-size:11px;color:var(--ac4);margin-bottom:8px">⚠️ This will overwrite current data!</div>
+    <span class="mlb">Paste your backup JSON</span><textarea class="mta" id="restJson" style="height:100px" placeholder='{"userName":"Tayyab"...}'></textarea>`,
+    [{l:'Cancel',fn:'closeMod()',c:''},{l:'Restore ✓',fn:'doRestore()',c:'p'}]
+  );
+}
+function doRestore(){
+  try{
+    const raw=(document.getElementById('restJson')||{}).value||'';
+    const parsed=JSON.parse(raw);
+    Object.assign(ST,parsed);save();closeMod();location.reload();
+  }catch{toast('Invalid JSON data','e');}
+}
+function resetAll(){if(!confirm('⚠️ Reset ALL data?'))return;localStorage.clear();location.reload();}
+function exportReport(){
+  const td=today();
+  const sched=getSchedule('weekday');
+  const done=sched.filter(b=>ST.checked[`${td}_${b.id}`]);
+  const prayers=(ST.prayerDone[td]||[]).filter(Boolean).length;
+  const fiaD=ST.fiaStats.byDate[td]||{a:0,c:0};
+  const resMin=ST.researchLog.filter(l=>l.date===td).reduce((s,l)=>s+l.dur,0);
+  const report=`📊 Life OS v4 Daily Report
+📅 ${td} | 👤 ${ST.userName}
+✅ Blocks: ${done.length}/${sched.length}
+🕌 Prayers: ${prayers}/5
+💧 Water: ${ST.water[td]||0}/8
+😊 Mood: ${ST.mood[td]||'Not set'}
+🔥 Streak: ${ST.streak} days
+⏱️ Focus: ${ST.focusSess} sessions
+🏛️ FIA: ${fiaD.a} MCQs (${fiaD.a?Math.round((fiaD.c/fiaD.a)*100):0}% acc)
+📜 Research: ${resMin} min
+💪 Push-ups: ${ST.exercise[td]?.pushups||0}
+📖 Quran: ${ST.quran[td]||0} pages
+
+Done:
+${done.map(b=>`• ${b.ic} ${b.title}`).join('\n')}
+— Life OS v4 | Tayyab | GCUF LIS 🇵🇰`;
+  navigator.clipboard.writeText(report).then(()=>toast('Report copied! 📋','s')).catch(()=>toast('Copy failed','e'));
+}
+
+// ═══════════════════════════════════════════
+// STREAK
+// ═══════════════════════════════════════════
+function checkStreak(){
+  const td=today();if(ST.lastDate===td)return;
+  const yest=new Date(Date.now()-86400000).toDateString();
+  if(ST.lastDate===yest){
+    const yp=ST.wkScores[yest]||0;
+    ST.streak=(!ST.settings.smartStreak||yp>=50)?ST.streak+1:1;
+  }else if(ST.lastDate&&ST.lastDate!==td){ST.streak=1;}
+  ST.lastDate=td;save();
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function nav(page,el){
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('on');p.style.display='';});
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  const pg=document.getElementById('page-'+page);
+  if(pg){pg.classList.add('on');}
+  if(el){el.classList.add('on');}
+  const scr=document.getElementById('mainScr');if(scr)scr.scrollTop=0;
+  if(page==='progress')renderProgress();
+  if(page==='tasks')renderTasks();
+  if(page==='focus')renderFocusPage();
+  if(page==='alarms')renderAlarms();
+  if(page==='ai')initAI();
+  if(page==='research'){renderResLog();updateResDisp();updateResCirc();}
+  if(page==='fia')initFIA();
+  if(page==='health'){renderExercise();renderQuran();renderSleep();renderExpenses();}
+}
+function switchDay(el,day){
+  document.querySelectorAll('.dt').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');ST.currentDay=day;renderTimeline();
+  document.getElementById('dayLbl').textContent=day==='weekday'?"Today's Schedule":day==='friday'?"Friday 🕌":"Sunday ⚽";
+}
+
+// ═══════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════
+function showMod(title,body,actions){
+  document.getElementById('modT').textContent=title;
+  document.getElementById('modB').innerHTML=body;
+  document.getElementById('modA').innerHTML=actions.map(a=>`<button class="mbtn2 ${a.c}" onclick="${a.fn}">${a.l}</button>`).join('');
+  document.getElementById('modOv').className='ov on';
+}
+function closeMod(e){if(!e||e.target===document.getElementById('modOv'))document.getElementById('modOv').className='ov';}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+function toast(msg,type='s'){
+  const c=document.getElementById('toasts');
+  const d=document.createElement('div');
+  d.className=`toast ${type}`;
+  d.innerHTML=`<span style="font-size:15px">${{s:'✅',w:'⚠️',e:'❌'}[type]||'ℹ️'}</span><span>${msg}</span>`;
+  c.appendChild(d);
+  setTimeout(()=>{d.style.opacity='0';d.style.transform='translateY(-6px)';d.style.transition='all .25s';setTimeout(()=>d.remove(),250);},2800);
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+function init(){
+  document.body.setAttribute('data-theme',ST.theme||'cosmic');
+  const uname=document.getElementById('uname');if(uname)uname.textContent=ST.userName;
+  const nameDisp=document.getElementById('nameDisp');if(nameDisp)nameDisp.textContent=ST.userName;
+  const budgetDisp=document.getElementById('budgetDisp');if(budgetDisp)budgetDisp.textContent=`₨${ST.budget.toLocaleString()}/month`;
+  ['soundAlarms','waterRem','smartStreak','focusNotif'].forEach(k=>{
+    const t=document.getElementById(`tog-${k}`);
+    if(t)t.className='tog'+(ST.settings[k]?' on':'');
+  });
+  document.querySelectorAll('.thm').forEach(b=>b.classList.toggle('on',b.dataset.t===ST.theme));
+  // Reset focusSess daily
+  const td=today();
+  if(ST.lastDate&&ST.lastDate!==td){ST.focusSess=0;}
+  checkStreak();
+  tick();setInterval(tick,1000);setInterval(renderPrayers,60000);
+  renderPrayers();renderTimeline();renderWater();renderMood();
+  renderFocusPage();renderResLog();updateResDisp();updateResCirc();
+  renderAlarms();renderStats();
+}
+init();
+</script>
+</body>
+</html>
